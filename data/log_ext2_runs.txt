@@ -1,0 +1,62 @@
+=== start Tue Nov 24 05:07:50 PM CST 2026
+120 jobs -> ext2_aware_gpt-4.1-mini.jsonl; budget cap $1.00
+  25/120  spent $0.011
+  50/120  spent $0.021
+  75/120  spent $0.032
+  100/120  spent $0.043
+done; spent $0.051
+120 jobs -> ext2_aware_Claude-Haiku-4.5.jsonl; budget cap $1.50
+  25/120  spent $0.059
+  50/120  spent $0.115
+  75/120  spent $0.174
+  100/120  spent $0.233
+done; spent $0.280
+232 jobs -> ext2_code_gpt-4.1-mini.jsonl; budget cap $1.00
+  25/232  spent $0.011
+  50/232  spent $0.022
+  75/232  spent $0.033
+  100/232  spent $0.042
+  125/232  spent $0.053
+  150/232  spent $0.063
+  175/232  spent $0.073
+  200/232  spent $0.083
+  225/232  spent $0.094
+done; spent $0.098
+232 jobs -> ext2_code_Claude_Sonnet_4.5.jsonl; budget cap $2.50
+  25/232  spent $0.148
+  50/232  spent $0.299
+  75/232  spent $0.446
+  100/232  spent $0.578
+  125/232  spent $0.738
+  150/232  spent $0.878
+  175/232  spent $1.018
+  200/232  spent $1.157
+  225/232  spent $1.304
+done; spent $1.347
+240 jobs -> ext2_random_gpt-4.1-mini.jsonl; budget cap $2.00
+  25/240  spent $0.086
+  50/240  spent $0.258
+  75/240  spent $0.456
+  100/240  spent $0.532
+  125/240  spent $0.743
+  150/240  spent $0.912
+  175/240  spent $1.050
+  200/240  spent $1.262
+  225/240  spent $1.359
+done; spent $1.503
+240 jobs -> ext2_random_Claude-Haiku-4.5.jsonl; budget cap $3.00
+  25/240  spent $0.112
+  50/240  spent $0.260
+  75/240  spent $0.405
+  100/240  spent $0.516
+  125/240  spent $0.671
+  150/240  spent $0.797
+  175/240  spent $0.919
+  200/240  spent $1.061
+  225/240  spent $1.176
+done; spent $1.282
+60 jobs -> ext2_random_Claude_Sonnet_4.5.jsonl; budget cap $3.50
+  25/60  spent $0.573
+  50/60  spent $1.112
+done; spent $1.340
+=== ALL DONE Tue Nov 24 05:42:55 PM CST 2026

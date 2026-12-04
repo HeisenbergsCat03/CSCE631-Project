@@ -1,0 +1,33 @@
+=== start Wed Nov 25 01:05:33 PM CST 2026
+600 jobs -> ext3_assure_Claude_Sonnet_4.5.jsonl; budget cap $5.00
+  25/600  spent $0.152
+  50/600  spent $0.312
+  75/600  spent $0.471
+  100/600  spent $0.632
+  125/600  spent $0.783
+  150/600  spent $0.947
+  175/600  spent $1.103
+  200/600  spent $1.263
+  225/600  spent $1.414
+  250/600  spent $1.577
+  275/600  spent $1.731
+  300/600  spent $1.876
+  325/600  spent $1.962
+  350/600  spent $2.050
+  375/600  spent $2.139
+  400/600  spent $2.229
+  425/600  spent $2.320
+  450/600  spent $2.411
+  475/600  spent $2.503
+  500/600  spent $2.592
+  525/600  spent $2.682
+  550/600  spent $2.770
+  575/600  spent $2.860
+  600/600  spent $2.947
+done; spent $2.947
+10 jobs -> ext3_tool_Claude-Haiku-4.5.jsonl; budget cap $1.00
+done; spent $0.702
+30 jobs -> ext3_tool_Claude_Sonnet_4.5.jsonl; budget cap $5.00
+  25/30  spent $1.943
+done; spent $2.448
+=== ALL DONE Wed Nov 25 01:20:44 PM CST 2026

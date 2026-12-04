@@ -1,0 +1,145 @@
+=== robust gpt Mon Nov 23 04:03:40 PM CST 2026
+360 jobs -> ext_robust_gpt-4.1-mini.jsonl; budget cap $4.00
+  25/360  spent $0.014
+  50/360  spent $0.032
+  75/360  spent $0.048
+  100/360  spent $0.063
+  125/360  spent $0.079
+  150/360  spent $0.091
+  175/360  spent $0.105
+  200/360  spent $0.118
+  225/360  spent $0.131
+  250/360  spent $0.144
+  275/360  spent $0.159
+  300/360  spent $0.173
+  325/360  spent $0.186
+  350/360  spent $0.200
+done; spent $0.206
+=== robust haiku Mon Nov 23 04:07:56 PM CST 2026
+360 jobs -> ext_robust_Claude-Haiku-4.5.jsonl; budget cap $4.00
+  25/360  spent $0.067
+  50/360  spent $0.141
+  75/360  spent $0.215
+  100/360  spent $0.289
+  125/360  spent $0.359
+  150/360  spent $0.420
+  175/360  spent $0.484
+  200/360  spent $0.550
+  225/360  spent $0.617
+  250/360  spent $0.683
+  275/360  spent $0.750
+  300/360  spent $0.816
+  325/360  spent $0.884
+  350/360  spent $0.947
+done; spent $0.973
+=== e2e gpt Mon Nov 23 04:11:52 PM CST 2026
+348 jobs -> ext_e2e_gpt-4.1-mini.jsonl; budget cap $4.00
+  25/348  spent $0.009
+  50/348  spent $0.017
+  75/348  spent $0.026
+  100/348  spent $0.036
+  125/348  spent $0.046
+  150/348  spent $0.059
+  175/348  spent $0.074
+  200/348  spent $0.089
+  225/348  spent $0.105
+  250/348  spent $0.126
+  275/348  spent $0.146
+  300/348  spent $0.173
+  325/348  spent $0.194
+done; spent $0.216
+=== e2e haiku Mon Nov 23 04:16:33 PM CST 2026
+348 jobs -> ext_e2e_Claude-Haiku-4.5.jsonl; budget cap $4.00
+  25/348  spent $0.053
+  50/348  spent $0.108
+  75/348  spent $0.163
+  100/348  spent $0.216
+  125/348  spent $0.273
+  150/348  spent $0.343
+  175/348  spent $0.411
+  200/348  spent $0.479
+  225/348  spent $0.552
+  250/348  spent $0.632
+  275/348  spent $0.716
+  300/348  spent $0.796
+  325/348  spent $0.873
+done; spent $0.952
+=== posterior gpt Mon Nov 23 04:20:49 PM CST 2026
+900 jobs -> ext_posterior_gpt-4.1-mini.jsonl; budget cap $4.00
+  25/900  spent $0.012
+  50/900  spent $0.026
+  75/900  spent $0.039
+  100/900  spent $0.051
+  125/900  spent $0.064
+  150/900  spent $0.078
+  175/900  spent $0.091
+  200/900  spent $0.105
+  225/900  spent $0.118
+  250/900  spent $0.131
+  275/900  spent $0.145
+  300/900  spent $0.157
+  325/900  spent $0.166
+  350/900  spent $0.174
+  375/900  spent $0.182
+  400/900  spent $0.190
+  425/900  spent $0.199
+  450/900  spent $0.207
+  475/900  spent $0.216
+  500/900  spent $0.225
+  525/900  spent $0.233
+  550/900  spent $0.242
+  575/900  spent $0.251
+  600/900  spent $0.261
+  625/900  spent $0.277
+  650/900  spent $0.295
+  675/900  spent $0.312
+  700/900  spent $0.330
+  725/900  spent $0.350
+  750/900  spent $0.368
+  775/900  spent $0.385
+  800/900  spent $0.402
+  825/900  spent $0.421
+  850/900  spent $0.437
+  875/900  spent $0.453
+  900/900  spent $0.471
+done; spent $0.471
+=== posterior haiku Mon Nov 23 04:31:02 PM CST 2026
+900 jobs -> ext_posterior_Claude-Haiku-4.5.jsonl; budget cap $4.00
+  25/900  spent $0.061
+  50/900  spent $0.129
+  75/900  spent $0.192
+  100/900  spent $0.256
+  125/900  spent $0.318
+  150/900  spent $0.383
+  175/900  spent $0.448
+  200/900  spent $0.518
+  225/900  spent $0.577
+  250/900  spent $0.640
+  275/900  spent $0.705
+  300/900  spent $0.765
+  325/900  spent $0.814
+  350/900  spent $0.865
+  375/900  spent $0.912
+  400/900  spent $0.958
+  425/900  spent $1.007
+  450/900  spent $1.060
+  475/900  spent $1.109
+  500/900  spent $1.164
+  525/900  spent $1.215
+  550/900  spent $1.266
+  575/900  spent $1.314
+  600/900  spent $1.361
+  625/900  spent $1.424
+  650/900  spent $1.492
+  675/900  spent $1.556
+  700/900  spent $1.617
+  725/900  spent $1.684
+  750/900  spent $1.744
+  775/900  spent $1.806
+  800/900  spent $1.871
+  825/900  spent $1.933
+  850/900  spent $1.994
+  875/900  spent $2.058
+  900/900  spent $2.119
+done; spent $2.119
+=== ALL DONE Mon Nov 23 04:40:04 PM CST 2026

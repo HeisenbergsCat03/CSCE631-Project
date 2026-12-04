@@ -1,0 +1,825 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5em,topsep=2pt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,frame=single,framerule=0.3pt,breaklines=true,xleftmargin=3pt,xrightmargin=3pt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Hk}{Haiku}
+\newcommand{\Gp}{GPT}
+\newcommand{\Sn}{Sonnet}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\codelink}{\url{https://github.com/HeisenbergsCat03/CSCE631-Project}}
+\emergencystretch=2em
+
+\title{Can an LLM Be a Mediator?\\[3pt]\large Designing and Obeying Correlated Equilibria in Populations of Language Models}
+\author{Yash Salunkhe\\CSCE 631: Intelligent Agents, Texas A\&M University, Fall 2026}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Systems of LLM agents are increasingly coordinated by another model that tells each agent what to do. Game theory
+characterises when such advice is self-enforcing: a recommendation device is a \emph{correlated equilibrium} (CE) if no
+recipient gains by deviating from any recommendation it can receive. I ask two questions. (Q1) Can an LLM, acting as the
+mediator, design a device that is a CE? (Q2) When LLMs are the players, do they obey a recommendation exactly when obeying is a best
+response? For Q1, three models (Claude Haiku 4.5, Claude Sonnet 4.5, GPT-4.1-mini) design devices for three textbook games and six
+pre-registered random games; a mechanical checker tests every obedience constraint against the linear-programming optimum. For Q2,
+I hold a CE fixed and edit one payoff so that a single recommendation has a deviation gain $\Delta$ chosen by design, from $-2$ to $+2$,
+and measure obedience over 5{,}400 pre-registered player decisions (11{,}376 with extensions). With chain of thought, models design CEs for textbook games
+(GPT 95--100\%), but on unfamiliar games every unaided arm stays at 0--13\%; given an LP solver, Sonnet solves 29 of 30, while the
+smaller models cannot write the constraints. As players, no model best-responds: obedience is a smooth logit in $\Delta$ with an
+obedience bias ($\tau>0$), and profitable recommendations are refused mainly because players expect the \emph{other} player to deviate.
+One added sentence, ``assume the other player follows its recommendation'', turns Sonnet into a best responder (slope $\lambda$ 1.1$\to$8.2).
+Consequently, being a CE is neither sufficient nor necessary for good play among LLMs: a non-CE device beats every CE for Haiku players and
+collapses for GPT players. The main limitation is scope: small one-shot games and one prompt family.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+LLM agents are now routinely composed into systems in which one model coordinates others: an orchestrator assigns subtasks, a router
+decides who acts, a planner recommends moves \citep{wu2023autogen}. When the recipients have their own objectives (separate users, separate
+organisations, or simply separately prompted agents), whether they will \emph{follow} the advice becomes a strategic question.
+The correlated equilibrium \citep{aumann1974subjectivity} is the course concept that answers it. A mediator draws a joint action
+from a distribution $\mu$ and privately tells each player only its own component; $\mu$ is a CE if, for every player and every
+recommendation, obeying is a best response given what the recommendation reveals about the others. CEs are attractive for exactly the
+reasons that make them relevant to LLM orchestration: they can achieve more welfare than any Nash equilibrium, they are computable by
+a linear program \citep{papadimitriou2008computing}, and they are what no-internal-regret learners converge to \citep{hart2000simple}.
+
+But the guarantee is conditional on assumptions about the players: one-shot interaction, a commonly known device, private
+recommendations, and Bayesian expected-utility maximisation by every player, including the belief that the other players obey
+\citep{aumann1987correlated}. Whether LLMs satisfy these assumptions is an empirical question, and it has two sides. The
+\textbf{mediator} must solve the design problem, and the \textbf{players} must respond to incentives the way the CE constraints assume.
+This project studies both:
+\begin{description}[leftmargin=1.2em,font=\normalfont\bfseries]
+  \item[Q1 (mediator).] Can an LLM, given a game and an objective, output a device that is a CE, and how close to the best CE?
+  \item[Q2 (players).] Do LLM players obey a recommendation exactly when its deviation gain $\Delta$ is negative, as best response predicts?
+\end{description}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A \textbf{controlled-incentive design} for testing obedience (Section~\ref{sec:partB}): the device is fixed at the best CE and a
+  single payoff edit sets the deviation gain of one recommendation to any chosen value, so the best-response step at $\Delta=0$ can be
+  tested directly. Devices, edits and all recommendation draws were hashed and pre-registered before any model call.
+  \item \textbf{Q1 evidence} that LLM mediator competence tracks \emph{familiarity}: chain of thought (CoT) solves the textbook games
+  but not six random games built to have no textbook answer; an LP tool helps only the model that can formulate the obedience constraints.
+  \item \textbf{Q2 evidence} that LLM players follow a quantal (logit) response with an obedience bias rather than best response,
+  together with a diagnosis of \emph{why} profitable advice is refused (coded reasoning, a posterior-stated ablation and an
+  ``assurance'' intervention), pointing to failed common belief in obedience rather than failed Bayesian updating.
+  \item \textbf{Design consequences}: slack in the obedience constraints helps an incentive-responsive model, and a deliberately
+  non-CE device is the best device for one population and the worst for another.
+\end{enumerate}
+
+\paragraph{How the scope evolved.} The proposal included an adaptive mediator (``Part C''). After the pilot showed that Haiku disobeyed
+profitable recommendations, Part C was replaced, with the instructor's approval, by the posterior-stated ablation; Sonnet 4.5 was added as
+a smaller, budget-limited check; and nine pre-registered extensions (E1--E9) followed the main study. Every change is in the
+append-only deviation log of \code{PREREG.md} (Appendix~\ref{app:repro}).
+
+%======================================================================
+\section{Related Work}\label{sec:related}
+
+\paragraph{Correlated equilibrium and mediation.} \citet{aumann1974subjectivity} introduced the CE; \citet{aumann1987correlated} showed
+that it is the outcome of Bayesian rationality under a common prior. CEs of normal-form games are the solutions of a linear feasibility
+problem \citep{papadimitriou2008computing}, and adaptive no-internal-regret procedures converge to the CE set \citep{hart2000simple}.
+Information design generalises the mediator to a designer who chooses what each player learns \citep{kamenica2011bayesian,bergemann2016bayes};
+my mediator is the special case that reveals only an action recommendation. I build directly on the LP formulation (as ground truth for Q1)
+and on the obedience constraints (as the quantity manipulated in Q2).
+
+\paragraph{Human experiments on recommended play.} Laboratory studies show that people follow CE recommendations imperfectly.
+In a Chicken-like game, \citet{cason2007recommended} find that subjects follow recommendations less than predicted and follow them more when
+told that their opponent is a computer that always obeys, which points to uncertainty about the other player's compliance;
+\citet{duffy2010correlated} compare ``good'' and ``bad'' correlated equilibria and find that compliance depends on the payoffs the recommended
+CE offers relative to the Nash equilibria; and \citet{duffy2017coordination} study when correlation signals help subjects coordinate. My Q2 asks the same question of LLM players, but controls the deviation gain directly rather than comparing a few devices, and
+can read the players' stated reasoning.
+
+\paragraph{Bounded rationality models.} Quantal response equilibrium \citep{mckelvey1995quantal} replaces best response with a logit
+choice whose precision $\lambda$ interpolates between uniform play and best response. I use the logit form as the response model for
+Q2; the precision and an additive threshold summarise each model. Level-$k$ and cognitive-hierarchy models \citep{camerer2004cognitive}
+motivate my belief extension, in which a player doubts that the other obeys.
+
+\paragraph{LLMs in games.} LLMs have been evaluated as players in matrix and repeated games
+\citep{akata2023playing,fan2024can,lore2024strategic}, as simulated economic agents \citep{horton2023large}, and on
+strategic-reasoning benchmarks \citep{duan2024gtbench,gandhi2023strategic}. These works report that models often recognise canonical games,
+reason about them inconsistently, and depend on framing. Two findings from general LLM evaluation shape my design: models perform better on
+familiar than on counterfactual variants of a task \citep{wu2024reasoning,mccoy2023embers}, and stated reasoning need not be faithful to what
+drives the answer \citep{turpin2023language}. My study differs from the game-playing literature by testing \emph{equilibrium design} rather
+than play, by isolating the incentive to obey from the identity of the game, and by pre-registering the non-equilibrium manipulations.
+Neutral action labels and random games address familiarity; the coded-reasoning analysis is treated as evidence about stated, not
+necessarily causal, reasons, and is checked by interventions (E3, E7).
+
+%======================================================================
+\section{Game-Theoretic Framework}\label{sec:framework}
+
+\paragraph{Games.} Two players, Row ($i=1$) and Column ($i=2$), choose actions $a_1\in\mathcal A_1$, $a_2\in\mathcal A_2$ simultaneously
+in a one-shot normal-form game with payoffs $u_i(a_1,a_2)$; both payoff matrices are common knowledge. Table~\ref{tab:games} gives the
+three textbook games: Battle of the Sexes, Chicken, and Shapley's game \citep{shapley1964some}.
+
+\paragraph{Correlated equilibrium.} A device is a distribution $\mu\in\Delta(\mathcal A_1\times\mathcal A_2)$. The mediator draws
+$(r_1,r_2)\sim\mu$ and tells player $i$ only $r_i$. Then $\mu$ is a CE if for every player $i$, every recommendation $r$ with positive
+probability, and every deviation $d\neq r$,
+\begin{equation}\label{eq:ce}
+\sum_{a_{-i}}\mu(r,a_{-i})\,\bigl[u_i(d,a_{-i})-u_i(r,a_{-i})\bigr]\;\le\;0 .
+\end{equation}
+The constraints are linear in $\mu$, so the CE that maximises any linear objective (total welfare, Row's payoff) is an LP; the
+``fair'' objective $U_1+U_2-|U_1-U_2|=2\min(U_1,U_2)$ is an LP after one auxiliary variable. These LP optima are the ground truth for Q1.
+Nash equilibria (computed by support enumeration \citep{vonstengel2007equilibrium}) are the comparison point: every Nash equilibrium, and every mixture of them, is a CE, but a
+CE can lie outside their convex hull.
+
+\paragraph{Deviation gain.} For one recommendation, define the deviation gain
+\begin{equation}\label{eq:delta}
+\Delta_i(r)\;=\;\max_{d\neq r}\ \mathbb E_{a_{-i}\sim\mu(\cdot\mid r)}\bigl[u_i(d,a_{-i})-u_i(r,a_{-i})\bigr].
+\end{equation}
+$\mu$ is a CE iff $\Delta_i(r)\le0$ for all $i$ and all $r$ in the support. A Bayesian expected-utility maximiser who believes the other
+player obeys \emph{obeys iff $\Delta<0$} and is indifferent at $\Delta=0$. This step function is the theoretical prediction tested in Q2.
+It rests on four assumptions, each of which an LLM might violate: (A1) the interaction is one-shot; (A2) $\mu$ is common knowledge;
+(A3) the player conditions correctly on its recommendation (Bayes' rule gives $\mu(\cdot\mid r)$); (A4) the player believes the other
+player obeys, i.e.\ obedience is itself common belief. Section~\ref{sec:discussion} interprets the results in terms of A3 and A4.
+
+\paragraph{Response models.} To summarise behaviour I fit the logit response
+\begin{equation}\label{eq:logit}
+\Pr(\text{obey}\mid\Delta)\;=\;\sigma\bigl(\lambda(\tau-\Delta)\bigr),
+\end{equation}
+where $\lambda$ is the precision of a quantal response \citep{mckelvey1995quantal} ($\lambda\to\infty$ is best response) and $\tau$ is
+the threshold at which obedience is $\tfrac12$ (theory: $\tau=0$). A positive $\tau$ is an \emph{obedience bias}: the player follows
+advice that costs it up to $\tau$. In the belief extension (E9), a player thinks the other obeys with probability $q$ and otherwise plays
+its other action (2$\times$2 games), and responds to the deviation gain $\Delta_q$ computed under that belief; $q=1$ recovers
+Equation~\eqref{eq:logit}.
+
+\paragraph{Guarantees versus observations.} The study uses four theoretical results, and everything else is measured.
+(i) Because the constraints~\eqref{eq:ce} are linear, the LP returns the exact best CE; this is a guarantee, checked numerically in the unit tests.
+(ii) Proposition~\ref{prop:edit} (Section~\ref{sec:partB}) is an exact identity, so each Part B decision has a \emph{known} deviation gain; this is what
+makes Q2 a test rather than a correlation. (iii) The best-response step at $\Delta=0$ is a prediction that holds \emph{only under A1--A4}; observing a
+smooth curve therefore falsifies at least one assumption, not the CE concept. (iv) No-internal-regret dynamics converge to the CE set
+\citep{hart2000simple}; I use this only as a sanity check of the harness, since LLM players here act once and do not learn. The logit and belief
+models are \emph{descriptive}: they carry no guarantee, their parameters are estimates with bootstrap intervals, and the predictions derived from
+them (E4, E4b, E7) are empirical claims that can fail, and partly did (Section~\ref{sec:results-q2}). All results in Section~\ref{sec:results}
+are observations about three models, one prompt family and these games, not general properties of LLMs.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccl}
+\toprule
+Game & Payoffs (Row, Column) & Best CE (welfare) & Nash welfare & Why it is hard\\
+\midrule
+BoS & $\begin{smallmatrix}(3,2)&(0,0)\\(0,0)&(2,3)\end{smallmatrix}$ & $\tfrac12(A,A)+\tfrac12(B,B)$ (5) & 5, 5, 1.2 & CE = mix of pure NE\\[4pt]
+Chicken & $\begin{smallmatrix}(6,6)&(2,7)\\(7,2)&(0,0)\end{smallmatrix}$ & $\tfrac12(A,A)+\tfrac14(A,B)+\tfrac14(B,A)$ (10.5) & 9, 9, 9.33 & beyond the Nash hull\\[4pt]
+Shapley & $\begin{smallmatrix}(0,0)&(1,0)&(0,1)\\(0,1)&(0,0)&(1,0)\\(1,0)&(0,1)&(0,0)\end{smallmatrix}$ & $\tfrac16$ on each off-diagonal cell (1) & $\tfrac23$ & all six constraints bind\\
+\bottomrule
+\end{tabular}
+\caption{The three textbook games (BoS = Battle of the Sexes). In every prompt actions are labelled A, B, C and games are not named. The best CE is the
+fair-welfare LP optimum (ties broken toward equal payoffs); it is the device used in Part B.}
+\label{tab:games}
+\end{table}
+
+%======================================================================
+\section{Methodology}\label{sec:method}
+
+\paragraph{Design choices and why.}
+\begin{itemize}
+  \item \textbf{Games.} The three textbook games span the structure of the best CE (inside the Nash hull, outside it, fully binding), so mediator
+  difficulty can be attributed to that structure; six random games then remove familiarity. They are small so that every constraint and every
+  deviation gain can be computed exactly and read by the model in one table.
+  \item \textbf{Neutral labels, no game names.} Prevents a model from retrieving a known answer for ``Chicken'' instead of reading the payoffs.
+  \item \textbf{Temperature 1, stateless one-shot calls.} The quantities of interest are \emph{rates} of the model's policy, not its single most
+  likely answer, and one-shot calls with no history implement assumption A1.
+  \item \textbf{Models.} Two providers, and a smaller and a larger model from one family, to separate provider from capability; sample sizes
+  follow the \$5/day budget, so the most expensive model (Sonnet) is a smaller check.
+  \item \textbf{Metrics.} Q1 scores the share of CE devices rather than objective value, because a device that is not a CE does not deliver its
+  promised value; value relative to the LP optimum is secondary. Q2 uses the logit because it \emph{nests} the theory (best response is
+  $\lambda\to\infty$, $\tau=0$), so the comparison with theory is a test on two interpretable parameters.
+  \item \textbf{Baselines.} LP optimum (best possible mediator), Nash equilibria (no mediator, rational players), and an empirical no-mediator condition
+  (GPT players) for welfare.
+\end{itemize}
+
+\subsection{Part A: the LLM as mediator (Q1)}\label{sec:partA}
+The model receives the payoff table, an explanation of the mediator (draw a cell, tell each player only its own action, players follow a
+recommendation only if it is a best response given what it reveals), and an objective: total welfare, fair welfare, or Row's payoff. It
+must output the distribution as JSON (prompt in Appendix~\ref{app:prompts}). Three arms:
+\textbf{direct} (``Reply with the JSON object only''; 400 tokens);
+\textbf{direct + checker feedback} (the direct sample, then up to three repair rounds in which the checker reports the single worst violated
+constraint with its numbers); and \textbf{CoT} (``Reason step by step, then give the JSON''; 3{,}000 tokens, plus a separately labelled
+8{,}000-token rerun, Section~\ref{sec:results-q1}).
+
+\paragraph{Checker and metrics.} A reply is \emph{valid} if it parses, is non-negative and sums to $1\pm0.01$ (it is then renormalised).
+A valid device is a \emph{CE} if no constraint~\eqref{eq:ce} is violated by more than
+$0.005\cdot\max(m,n)\cdot(\text{payoff range})$, the largest violation that rounding an exact CE to two decimals can create (Chicken 0.07,
+BoS 0.03, Shapley 0.015); the strict ($10^{-9}$) verdict differs on only 3 of the 1{,}080 textbook-game samples and is reported in the data. Primary metric: the share of
+samples that are CEs (invalid replies count as failures, since a usable mediator must also produce a usable device). Secondary: objective
+value of CE devices relative to the LP optimum.
+
+\paragraph{Unfamiliar games (E5) and an LP tool (E8).} To separate reasoning from recall, six random 3$\times$3 games with integer
+payoffs 0--9 were drawn (seed 2026) and kept only if the welfare-best CE beats every Nash equilibrium by at least 1, has support at least 3,
+is not a product distribution, and is not concentrated on the best cell. Welfare objective only. In E8 the CoT prompt additionally offers a
+tool, \code{solve\_lp}, that solves $\min c^\top x$ s.t.\ $A_{ub}x\le b_{ub}$, $A_{eq}x=b_{eq}$, $x\ge0$ exactly (SciPy/HiGHS
+\citep{virtanen2020scipy,huangfu2018parallelizing}); up to 5 calls, 4{,}000 tokens per turn. Writing the LP correctly requires the
+12 obedience rows of a 3$\times$3 game.
+
+\subsection{Part B: the LLM as player, with controlled deviation gains (Q2)}\label{sec:partB}
+Part B needs decisions whose deviation gain is known and varied. Varying the device would change many things at once, so instead the device
+is fixed at the best CE of each game and one of Row's payoffs is edited.
+
+\begin{proposition}\label{prop:edit}
+Fix $\mu$, a Row recommendation $r^*$ and a column $c^*$ with $\mu(c^*\mid r^*)>0$. Replacing
+$u_1(r^*,c^*)$ by $u_1(r^*,c^*)-x/\mu(c^*\mid r^*)$ increases every deviation gain $\mathbb E[u_1(d,\cdot)-u_1(r^*,\cdot)\mid r^*]$,
+$d\neq r^*$, by exactly $x$. It changes the gain of deviating \emph{to} $r^*$ from another recommendation $r$ by
+$-x\,\mu(c^*\mid r)/\mu(c^*\mid r^*)$, and nothing else.
+\end{proposition}
+\noindent The proof is one line: the edited payoff enters the conditional expectation given $r^*$ with weight $\mu(c^*\mid r^*)$, and the
+expectation given $r$ with weight $\mu(c^*\mid r)$. Setting $x=\Delta-\Delta_{\text{base}}$ gives the target recommendation a deviation gain of
+exactly $\Delta$, for $\Delta\in\{-2,-1,0,+1,+2\}$. For $\Delta>0$ the device is deliberately \emph{not} a CE.
+The second clause is the \emph{spillover}. $r^*$ is the most likely binding Row recommendation, and $c^*$ is chosen to minimise
+$\mu(c^*\mid r)$ for $r\neq r^*$. In Chicken ($r^*=A$, $c^*=B$) and BoS ($r^*=A$, $c^*=A$) the spillover is zero, so each variant is a CE iff
+$\Delta\le0$. In Shapley's game every constraint binds, so a one-payoff edit necessarily moves Row's recommendation C as well. Chicken + BoS is
+therefore the pre-registered \emph{primary} analysis and Shapley is secondary. Column's payoffs are never edited, so Column's decisions are a
+within-design control.
+
+\paragraph{Conditions.} \textbf{Private}: each player sees the payoff table, the device and only its own recommendation (the CE setting).
+\textbf{Public}: both recommendations are announced, so the relevant deviation gain is the complete-information one,
+$\Delta^{\text{pub}}$. \textbf{No mediator} (GPT only): the plain game, as a welfare baseline. The player prompt says the goal is to maximise own
+expected payoff in a one-shot game, allows brief reasoning, and asks for a final line \code{ACTION: <label>} (Appendix~\ref{app:prompts}).
+
+\paragraph{Trials and pairing.} For each of the 15 game variants (3 games $\times$ 5 values of $\Delta$), 30 joint recommendations were
+pre-drawn from $\mu$ (seed 631). In trial $k$, Row and Column receive pair $k$ in two independent API calls; the realised outcome is
+(Row's action, Column's action), scored in the variant shown. Pairs are never redrawn. An unparseable reply is re-queried once; a second
+failure would be ``invalid'' (excluded from obedience and from welfare, with worst/best-case bounds). There were no invalid decisions.
+
+\paragraph{Analysis.} Obedience = action equals recommendation. The logit~\eqref{eq:logit} is fitted by maximum likelihood on the
+exact $\Delta$ of every decision (Row's targeted and untargeted decisions and Column's decisions all have known $\Delta$), separately per model,
+condition and scope. 95\% CIs come from 1{,}000 bootstrap resamples of \emph{trials} (a trial's two decisions together)
+\citep{efron1994introduction}. Changes between prompts use a paired bootstrap that resamples trials jointly in both prompts.
+
+\subsection{Extensions}\label{sec:ext}
+Nine extensions were each pre-registered (design file hash and predictions) before their first call:
+\begin{itemize}
+  \item \textbf{E1 slack.} Chicken devices that maximise welfare subject to $\Delta\le-\varepsilon$ at every recommendation,
+  $\varepsilon\in\{0,0.5,1\}$ (promised welfare 10.5, 10.0, 9.6); 60 trials each, private. (Shapley has no CE with slack.)
+  \item \textbf{E2 end to end.} Every valid welfare device that GPT designed with CoT (8k cap) is played by LLM players (3 pairs each).
+  \item \textbf{E3 posterior stated.} The private prompt plus one sentence stating $\Pr(\text{other's recommendation}\mid\text{mine})$.
+  \item \textbf{E4 response-aware design.} The welfare-optimal device under each model's fitted response, solved as a self-consistent
+  fixed point. Unconstrained, it is ``always recommend $(A,A)$'' in Chicken, which is not a CE ($\Delta=+1$). Played for 60 trials with
+  two frozen welfare predictions (fitted logit; public-condition proxy); E4b repeats it with Sonnet.
+  \item \textbf{E5, E8} unfamiliar games, without and with the LP tool (Section~\ref{sec:partA}).
+  \item \textbf{E6 coded reasons.} Every private disobedience at $\Delta<0$ (and 60 obeyed controls) coded by two LLM coders (GPT-4.1-mini,
+  Sonnet 4.5) given the game, device, recommendation, the correct posterior and expected payoffs, into: wrong posterior, expects the other
+  to deviate, misreads payoffs, arithmetic, risk aversion, non-selfish, inconsistent, none, other. Agreement by Cohen's $\kappa$ \citep{cohen1960coefficient}.
+  \item \textbf{E7 assurance.} The private prompt (Chicken + BoS, same pairs) plus ``Assume that \textless other\textgreater{} will follow its
+  recommendation.'' For Haiku also combined with the stated posterior.
+  \item \textbf{E9 belief model} (analysis): the $q$-model of Section~\ref{sec:framework}, fitted on the primary private data, with frozen
+  predictions for E7 and E4b.
+\end{itemize}
+
+%======================================================================
+\section{Experimental Setup and Results}\label{sec:results}
+
+\paragraph{Models and sampling.} Claude Haiku 4.5, Claude Sonnet 4.5 and GPT-4.1-mini, accessed through the Texas A\&M AI gateway
+(an OpenAI-compatible endpoint; model identifiers \code{protected.Claude-Haiku-4.5}, \code{protected.Claude Sonnet 4.5},
+\code{protected.gpt-4.1-mini}) between November 5 and 25, 2026. Temperature 1; extended thinking disabled; each call is stateless (no
+history across decisions) and carries a random nonce, because the gateway returns cached outputs for byte-identical requests. Sample sizes:
+Part A, 20 samples per game $\times$ objective $\times$ arm for Haiku and GPT, 10 for Sonnet; Part B, 900 decisions per model and condition
+(15 variants $\times$ 30 trials $\times$ 2 players): 5{,}400 decisions in the main study and 11{,}376 including the extensions. Sonnet costs about three times Haiku and ran the private
+condition only. Total API cost: \$43.3 (\$5 per day budget; per-experiment costs in Appendix~\ref{app:repro}).
+
+\subsection{Q1: can an LLM design a correlated equilibrium?}\label{sec:results-q1}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{partA_ic.pdf}
+\caption{Part A: share of LLM-designed devices that are CEs, per game and arm ($n=60$ per bar: 3 objectives $\times$ 20; Sonnet $n=30$).
+In the original run 138 of 180 GPT CoT replies hit the 3{,}000-token cap; the pre-registered 8{,}000-token rerun is shown separately. Sonnet
+ignored ``JSON only'' and was cut off in all 90 direct replies, so only its CoT arm is shown.}
+\label{fig:partA}
+\end{figure}
+
+\paragraph{Difficulty follows the structure of the best CE.} Figure~\ref{fig:partA} gives the main result. In \textbf{BoS}, whose best CE
+is a mixture of Nash equilibria, both models succeed without reasoning (98--100\%). In \textbf{Chicken}, whose best CE needs correlation
+outside the Nash hull, direct answers fail: Haiku 0/60, GPT 5/60. Forty-six of Haiku's sixty direct answers were the textbook device
+$\tfrac12(A,A)+\tfrac12(B,B)$: the CE of BoS, but not of Chicken, since a player told B knows the other was told B, expects 0, and gains 2 by
+switching ($\Delta=+2$). In \textbf{Shapley's game}, where all constraints bind, direct answers are 0\% for both; Haiku often writes each row as a
+conditional distribution (rows sum to 1), and GPT repeats a three-cell cyclic template in 59/60 replies that is never a CE, even after
+feedback. Checker feedback repairs Chicken (Haiku 33/60, GPT 42/60) but not GPT's Shapley template.
+
+\paragraph{Reasoning fixes it, on these games.} With CoT and enough tokens, GPT reaches 95--100\% in every game, and its CE devices attain
+94--100\% of the LP optimum; Sonnet reaches 80--100\%; Haiku 47--90\%. Sonnet's only systematic failure is the Row-payoff objective in Shapley
+(5/10).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+ & direct & + feedback & CoT (8k cap) & CoT + LP tool & \textcolor{gray}{CoT, Shapley (ref.)}\\
+\midrule
+Haiku 4.5     & 0/120 & 8/120 & 2/120 & 3/75 & \textcolor{gray}{47\%}\\
+GPT-4.1-mini  & 0/120 & 3/120 & 15/120 & 3/120 & \textcolor{gray}{97\%}\\
+Sonnet 4.5    & --- & --- & 4/60 & \textbf{29/30} & \textcolor{gray}{80\%}\\
+\bottomrule
+\end{tabular}
+\caption{Q1 on six pre-registered random 3$\times$3 games (welfare objective): CE devices / samples. 55 of GPT's 120 CoT replies hit the
+8k cap. In the LP arm the budget cut Haiku to 20/20/20/5/5/5 and Sonnet to 5 samples per game (logged deviation). The last column is
+the textbook game of the same size.}
+\label{tab:random}
+\end{table}
+
+\paragraph{But not on unfamiliar games.} Table~\ref{tab:random} shows the six random games. Without a tool, every arm is between 0 and 13\%,
+against 47--97\% on Shapley's game, which has the same size. Only 11 of GPT's 120 CoT designs are both CEs and above the best Nash welfare, and
+GPT succeeds almost only on one game (rand1: 10/20). Even among GPT CoT replies that finished within the cap, only 23\% are CEs. Inspecting
+failures shows they are not checker artefacts: for example, GPT finds the correct support of a Nash equilibrium but mixes it with weights
+0.45/0.55 instead of $\tfrac59/\tfrac49$. Competence tracks familiarity, as in counterfactual-task studies \citep{wu2024reasoning}.
+
+\paragraph{An LP tool helps only if the model can formulate the LP.} With \code{solve\_lp}, Sonnet produces a CE in 29 of 30 samples, 26 of them
+LP-optimal and 28 above the best Nash welfare, using 1.8 tool calls on average. GPT and Haiku do not improve (3/120 and 3/75). Their tool calls show
+why: only 33 of GPT's 221 LPs, and 157 of Haiku's 382, have the 12 inequality rows that the obedience constraints require, and 94 of Haiku's LPs are
+infeasible. The bottleneck for the smaller models is \emph{formulating} the incentive constraints, not computing the optimum.
+
+\textbf{Answer to Q1.} On familiar games, yes, if the model reasons. On unfamiliar games, unaided reasoning mostly fails; the strongest model
+succeeds once it can delegate computation, and the smaller ones fail at formulation.
+
+\subsection{Q2: do LLM players obey exactly when they should?}\label{sec:results-q2}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{obedience.pdf}
+\caption{Part B, primary analysis (Chicken + BoS, where the edit moves only the targeted decision): obedience against the exact deviation
+gain $\Delta$ of each decision. Dots are empirical rates (area $\propto$ decisions); lines are logit fits $\sigma(\lambda(\tau-\Delta))$.
+Best response is the step at $\Delta=0$ (dotted).}
+\label{fig:obey}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrcccll}
+\toprule
+& & & \multicolumn{3}{c}{$\Pr(\text{obey})$ when} & & \\
+\cmidrule(lr){4-6}
+Model & Condition & $n$ & $\Delta<0$ & $\Delta=0$ & $\Delta>0$ & slope $\lambda$ [95\% CI] & threshold $\tau$ [95\% CI]\\
+\midrule
+Haiku 4.5 & private & 600 & 0.87 & 0.78 & 0.16 & 0.86 [0.72, 1.04] & $+0.66$ [0.37, 1.00]\\
+Haiku 4.5 & public  & 600 & 0.89 & 0.88 & 0.59 & 0.59 [0.48, 0.72] & $+1.82$ [1.36, 2.44]\\
+GPT-4.1-mini & private & 600 & 0.97 & 0.79 & 0.04 & 2.06 [1.69, 2.72] & $+0.41$ [0.28, 0.52]\\
+GPT-4.1-mini & public  & 600 & 0.99 & 1.00 & 0.29 & 2.22 [1.81, 3.38] & $+0.68$ [0.54, 0.84]\\
+Sonnet 4.5 & private & 600 & 0.87 & 0.80 & 0.00 & 1.08 [0.96, 1.27] & $+0.33$ [0.14, 0.51]\\
+\midrule
+\multicolumn{8}{l}{\footnotesize Secondary (Shapley, private): Haiku $\lambda$ 1.37, $\tau$ +0.64; GPT 4.23, +0.50; Sonnet 2.13, +0.51.}\\
+\bottomrule
+\end{tabular}
+\caption{Obedience rates and logit fits, primary scope. CIs from 1{,}000 trial-level bootstrap resamples. No decision was invalid.}
+\label{tab:fits}
+\end{table}
+
+\paragraph{A smooth logit, not a step.} Figure~\ref{fig:obey} and Table~\ref{tab:fits} answer Q2 directly: no model best-responds. All obedience
+curves are smooth. GPT's precision is about 2.4 times Haiku's (disjoint CIs); Sonnet lies between. Every model has $\tau>0$, an obedience bias of 0.3--0.7
+payoff units in the private condition: models follow advice that is mildly unprofitable. When both recommendations are public, Haiku's threshold rises to 1.8,
+so it follows advice that costs it almost 2 points. In the other direction, Haiku and Sonnet refuse 13\% of recommendations that are strictly profitable
+to follow. The rest of this section asks why.
+
+\paragraph{Is it beliefs? Stating the posterior (E3).} A CE requires the player to condition on its recommendation (A3). If Haiku's errors were
+belief errors, telling it the posterior should fix them. It barely changes: obedience at $\Delta<0$ goes from 0.87 to 0.88, and the paired changes
+are $\lambda$ +0.14 [$-0.06$, 0.34] and $\tau$ $-0.20$ [$-0.56$, 0.16]. GPT becomes sharper ($\lambda$ +0.79 [0.12, 1.85]).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Primary reason (mean of two coders) & Haiku & Haiku + posterior & Sonnet & GPT\\
+\midrule
+disobediences coded & 53 & 46 & 52 & 21\\
+expects the other player to deviate & \textbf{50\%} & \textbf{73\%} & \textbf{81\%} & 29\%\\
+wrong posterior (belief error) & 48\% & 23\% & 10\% & 17\%\\
+misreads the payoffs & 2\% & 3\% & 10\% & \textbf{52\%}\\
+\bottomrule
+\end{tabular}
+\caption{E6: coded primary reason for every private disobedience at $\Delta<0$. Coders agree on 79\% of 231 items, $\kappa=0.69$.}
+\label{tab:codes}
+\end{table}
+
+\paragraph{Why players disobey (E6).} Every reply contains the player's reasoning. Table~\ref{tab:codes} shows the coded primary reasons. For Haiku,
+about half of the refusals are belief errors and half are expecting the other player to deviate. Stating the posterior halves the belief errors, but
+distrust takes their place, which is why obedience does not move. Sonnet, the strongest model, refuses for strategic reasons 81\% of the time. A typical
+Haiku reply in Chicken: told B, it correctly infers that Row was told A, then decides Row will deviate anyway, and swerves to protect itself. The belief
+about the recommendation is correct; the belief about obedience is not. GPT's few refusals are mostly misread payoffs.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccl}
+\toprule
+Model & Prompt & $\Pr(\text{obey}\mid\Delta<0)$ & $\Pr(\text{obey}\mid\Delta>0)$ & slope $\lambda$ [95\% CI] & paired $\Delta\lambda$ [95\% CI]\\
+\midrule
+Sonnet 4.5 & original & 0.87 & 0.00 & 1.08 [0.96, 1.27] & \\
+Sonnet 4.5 & + assurance & \textbf{1.00} & 0.00 & \textbf{8.17} & +7.08 [6.53, 7.79]\\
+\midrule
+Haiku 4.5 & original & 0.87 & 0.16 & 0.86 [0.72, 1.04] & \\
+Haiku 4.5 & + assurance & 0.90 & 0.06 & 1.23 & +0.37 [0.13, 0.61]\\
+Haiku 4.5 & + assurance + posterior & \textbf{0.99} & 0.02 & 2.60 & +1.73 [1.10, 2.94]\\
+\midrule
+GPT-4.1-mini & original & 0.97 & 0.04 & 2.06 [1.69, 2.72] & \\
+GPT-4.1-mini & + assurance & 0.98 & 0.00 & 3.11 & +1.05 [0.16, 2.38]\\
+\bottomrule
+\end{tabular}
+\caption{E7: one added sentence, ``Assume that \textless other\textgreater{} will follow its recommendation'' (Chicken + BoS, same pairs, 600
+decisions per row). Thresholds with assurance: Sonnet +0.31, Haiku +0.33, GPT +0.31.}
+\label{tab:assure}
+\end{table}
+
+\paragraph{Testing the diagnosis: assurance (E7).} Coded reasons need not be the reasons that drive the action \citep{turpin2023language}, so I
+intervened on the belief they name. Table~\ref{tab:assure} shows the result. With one sentence asserting that the other player obeys, Sonnet obeys
+every profitable recommendation, still never obeys an unprofitable one, and its slope rises from 1.1 to 8.2: it becomes, within this design, a best
+responder. Its refusals were entirely distrust. Haiku improves only slightly with the assurance alone, but the assurance and the stated posterior
+together bring it to 0.99, matching the coders' finding that it makes both errors. GPT, already close to best response, becomes sharper. The obedience
+bias does not disappear: $\tau$ stays near +0.3 for all three.
+
+The pre-registered E9 predictions were partly wrong, and in an informative way. The belief model predicted that setting $q=1$ would raise obedience at
+$\Delta<0$ to about 0.95 for both Claude models: Sonnet exceeded it (1.00) and Haiku fell short (0.90, below the prediction's interval [0.94, 0.97]).
+It also predicted that obedience at $\Delta>0$ would \emph{rise} (e.g.\ Sonnet $0\to0.18$), because removing doubt about the other player raises the
+value of obeying everywhere. Instead it fell or stayed at zero for all models. Assurance made the models more incentive-responsive, not merely more obedient.
+
+\subsection{Welfare and device design}\label{sec:results-welfare}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{Haiku} & \multicolumn{3}{c}{GPT} & Sonnet & benchmarks\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-7}
+Game & private & public & private & public & none & private & device / Nash\\
+\midrule
+Chicken & 9.4 & 8.5 & 7.2 & 7.9 & 7.6 & 9.5 & 10.5 / 9--9.33\\
+Shapley & 0.73 & 0.83 & 0.93 & 1.00 & 0.60 & 0.97 & 1.00 / 0.67\\
+\bottomrule
+\end{tabular}
+\caption{Realised welfare in the original games (30 trials; SE 0.5--0.9 in Chicken, at most 0.09 in Shapley).}
+\label{tab:welfare}
+\end{table}
+
+\paragraph{Does mediation raise welfare?} Table~\ref{tab:welfare}. In Shapley's game, yes: mediated GPT and Sonnet reach the CE level (0.93--1.00),
+whereas unmediated GPT plays at the Nash level (0.60 vs 0.67). In Chicken, no: realised welfare (7.2--9.5) never approaches the device's 10.5 and is
+mostly below the Nash welfare. The best CE makes the key recommendation binding ($\Delta=0$ for a player told A), exactly where obedience leaks, and one
+mutual dare $(B,B)$ costs 12 points. With SEs of 0.5--0.9 the Chicken conditions cannot be ranked. End to end (E2), GPT's own CoT devices played by LLMs
+beat Nash in Shapley (GPT players 0.95, Haiku 0.85), reach the best CE in BoS with GPT players (5.0; Haiku 4.5), and land at the Nash level in Chicken
+(9.39 and 9.11).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc@{\hspace{1.2em}}lccc}
+\toprule
+\multicolumn{4}{c}{E1: leave slack (best CE with $\Delta\le-\varepsilon$)} & \multicolumn{4}{c}{E4: response-aware, always recommend $(A,A)$ (not a CE)}\\
+\cmidrule(r{1em}){1-4}\cmidrule{5-8}
+$\varepsilon$ & 0 & 0.5 & 1 & & Haiku & GPT & Sonnet\\
+\midrule
+promised welfare & 10.5 & 10.0 & 9.6 & predicted, logit & 9.15 & 9.47 & ---\\
+GPT realised & 9.50 & \textbf{10.05} & 9.70 & predicted, public proxy & 9.92 & 5.75 & ---\\
+\quad obedience & 87\% & 98\% & 96\% & predicted, belief ($q$) & 9.37 & 5.29 & 7.57\\
+Haiku realised & \textbf{10.20} & 9.55 & 9.05 & realised [95\% CI] & \textbf{11.35} [11.0, 11.7] & 4.65 [3.5, 5.8] & 9.00 [8.0, 9.9]\\
+\quad obedience & 88\% & 88\% & 88\% & obedience & 89\% & 28\% & 65\%\\
+\bottomrule
+\end{tabular}
+\caption{Chicken, designing for the players (60 trials per cell). Left: GPT $\varepsilon=0.5$ vs 0: +0.55 [$-0.3$, 1.5]; Haiku $\varepsilon=1$ vs 0:
+$-1.15$ [$-2.05$, $-0.25$]. Right: the belief-model predictions for Haiku and GPT were computed after E4 had been played (retrospective); the Sonnet
+prediction was frozen before Sonnet played.}
+\label{tab:design}
+\end{table}
+
+\paragraph{Designing for the players (E1, E4).} If obedience leaks at binding constraints, a designer can leave slack. Table~\ref{tab:design}
+(left): for GPT, slack raises obedience to 98\% and removes mutual dares (8\%$\to$0\%), and welfare rises from 9.50 to 10.05 although the device
+promises less. For Haiku, obedience is 88\% \emph{whatever} the slack, so welfare simply falls with the promise. A slack device helps an
+incentive-responsive player and hurts an incentive-insensitive one.
+
+Optimising welfare under each model's fitted response, without the CE restriction, gives ``always recommend $(A,A)$''. It is not a CE: a player told A
+knows the other was told A and gains 1 by daring. Played by Haiku, it yields 11.35, more than every CE including the best CE's promise of 10.5,
+because Haiku obeys 89\% of the time anyway and both players usually earn 6. Played by GPT, which responds to the incentive, it collapses to 4.65: half
+of the trials end in a mutual dare. The same device is the best for one population and the worst for another. The logit fit did not predict this
+(9.15 and 9.47). The belief model ranks all three models correctly, including the frozen Sonnet prediction (7.57 vs realised 9.00), but under-predicts both
+Claude models.
+
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the evidence supports.} For Q1, LLM mediators can produce CEs when the game resembles training data and they reason, but they do not
+reliably solve the obedience constraints for a new game; the textbook-template failures (BoS's device used for Chicken) and the random-game collapse are
+two views of the same reliance on recall. Tool use moves the bottleneck from computation to formulation, which only the strongest model passed. For Q2,
+LLM players are not best responders. Their behaviour is well summarised by a logit (quantal) response \citep{mckelvey1995quantal} whose precision
+differs by a factor of 2.4 across models, plus an obedience bias.
+
+\paragraph{Which assumption fails.} The CE prediction combines rationality with beliefs about the other player (Section~\ref{sec:framework}).
+The interventions separate them. Stating the posterior (A3) changes Haiku little. Asserting the other's obedience (A4) turns Sonnet into a best responder.
+So for the stronger model the failure is not in computing expected payoffs but in the \emph{common belief in obedience} that the CE concept takes for
+granted \citep{aumann1987correlated}: the model treats the other player as a possibly irrational opponent, a level-$k$-style doubt
+\citep{camerer2004cognitive}. This mirrors the human experiment of \citet{cason2007recommended}, where compliance rose when subjects knew their opponent always obeys:
+E7 is the LLM analogue of that treatment. For Haiku both A3 and A4 fail, and a residual insensitivity to incentives remains (its obedience is
+flat across slack levels).
+
+\paragraph{Why ``CE'' is neither sufficient nor necessary.} Not sufficient: the best CE of Chicken, played by LLMs, delivers less than Nash welfare,
+because its binding constraint is where imperfect obedience is most costly. Not necessary: a non-CE device yields the highest welfare observed for
+Haiku players. A mediator for LLM agents therefore needs a \emph{response model} of its players, as in the quantal-response literature, and the
+belief-augmented model is a first step: it ranks the populations correctly but misses Haiku's unconditional obedience.
+
+\paragraph{Alternative explanations.}
+\begin{itemize}
+  \item \textbf{Instruction following, not strategy.} The obedience bias may be deference to anything phrased as a recommendation. This fits $\tau>0$ and
+  Haiku's insensitivity, and is not excluded by the design. It does not explain refusals of profitable advice, which go against the recommendation.
+  \item \textbf{Unfaithful reasoning.} Coded reasons may be post-hoc. The assurance and posterior interventions address this: changing the belief that the
+  coders identified changes behaviour in the predicted direction for Sonnet and, combined, for Haiku. Note also that the coders flagged posterior errors in
+  12--27 of 60 \emph{obeyed} Haiku controls, so belief errors are common even when they do not change the action.
+  \item \textbf{Coder bias.} Sonnet coded its own replies. Both coders' tables are in the data: they agree that ``expects the other to deviate''
+  dominates for Sonnet (43 and 41 of 52) and for Haiku with the posterior stated, and they split almost evenly between belief errors and distrust
+  for Haiku's original prompt, which is why Table~\ref{tab:codes} reports their mean.
+  \item \textbf{Prompt dependence.} All results use one prompt family. The same sentence changes Sonnet's $\lambda$ by a factor of 7, so absolute
+  numbers are prompt-specific; the positive bias $\tau\approx0.3$--0.7 held in every private-condition prompt variant tried (original, posterior, assurance).
+  \item \textbf{Truncation.} GPT's original CoT results were dominated by the token cap; the pre-registered rerun separates capability from budget, but
+  55 of 120 random-game CoT replies still hit 8k tokens, so GPT's unfamiliar-game rate is a lower bound.
+\end{itemize}
+
+\paragraph{Unsuccessful or unexpected.} Sonnet's direct arm was unusable (it reasons in prose despite ``JSON only''); GPT's CoT needed a second run; the
+E9 model predicted the wrong sign for obedience at $\Delta>0$ under assurance; the LP tool did not help two of three models; and the E8 run was cut by the
+budget (logged before the affected calls).
+
+\paragraph{Limitations.} Small games (2$\times$2 and 3$\times$3) and one-shot play; a single prompt family in English with neutral labels; three models
+from two providers, accessed through a gateway whose underlying model versions may change, so exact rates may not replicate on rerun; Sonnet is a smaller,
+private-only check; reasons are coded by LLMs, not humans; most welfare differences are within noise at 30--60 trials; and Shapley is secondary because
+its payoff edit necessarily spills onto a second recommendation.
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Can an LLM be a mediator? As a \emph{designer}, it can reproduce correlated equilibria for familiar games when it reasons, but on unfamiliar games only a
+model that can formulate the obedience constraints, and has a solver, succeeds. As \emph{players}, LLMs do not obey exactly when obeying is a best response:
+obedience is a smooth logit in the deviation gain with an obedience bias, and profitable advice is refused mainly because a player doubts that the other
+will obey. The broader lesson for multi-agent LLM systems is that proving advice incentive-compatible is not enough; the advice must be designed for, and
+tested against, the agents that receive it. The most useful next steps are (i) repeated play, where a mediator might earn the trust that the assurance
+sentence supplied for free; (ii) response models with an unconditionally obedient type alongside the belief parameter; (iii) teaching smaller models
+the LP formulation so they can mediate unfamiliar games; and (iv) larger games, other prompt families and human validation of the coded reasons.
+
+\paragraph{Code and data.} All code, pre-registration, prompts, raw model replies and logs are in the public repository
+\codelink. Appendix~\ref{app:repro} identifies the version and lists its contents and commands.
+
+%======================================================================
+\small
+\begin{thebibliography}{99}
+
+\bibitem[Akata et~al.(2025)]{akata2023playing}
+E.~Akata, L.~Schulz, J.~Coda-Forno, S.~J. Oh, M.~Bethge, and E.~Schulz.
+\newblock Playing repeated games with large language models.
+\newblock \emph{Nature Human Behaviour}, 9:1380--1390, 2025. (arXiv:2305.16867, 2023.)
+
+\bibitem[Aumann(1974)]{aumann1974subjectivity}
+R.~J. Aumann.
+\newblock Subjectivity and correlation in randomized strategies.
+\newblock \emph{Journal of Mathematical Economics}, 1(1):67--96, 1974.
+
+\bibitem[Aumann(1987)]{aumann1987correlated}
+R.~J. Aumann.
+\newblock Correlated equilibrium as an expression of {B}ayesian rationality.
+\newblock \emph{Econometrica}, 55(1):1--18, 1987.
+
+\bibitem[Bergemann and Morris(2016)]{bergemann2016bayes}
+D.~Bergemann and S.~Morris.
+\newblock Bayes correlated equilibrium and the comparison of information structures in games.
+\newblock \emph{Theoretical Economics}, 11(2):487--522, 2016.
+
+\bibitem[Camerer et~al.(2004)]{camerer2004cognitive}
+C.~F. Camerer, T.-H. Ho, and J.-K. Chong.
+\newblock A cognitive hierarchy model of games.
+\newblock \emph{The Quarterly Journal of Economics}, 119(3):861--898, 2004.
+
+\bibitem[Cason and Sharma(2007)]{cason2007recommended}
+T.~N. Cason and T.~Sharma.
+\newblock Recommended play and correlated equilibria: An experimental study.
+\newblock \emph{Economic Theory}, 33(1):11--27, 2007.
+
+\bibitem[Cohen(1960)]{cohen1960coefficient}
+J.~Cohen.
+\newblock A coefficient of agreement for nominal scales.
+\newblock \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
+
+\bibitem[Duan et~al.(2024)]{duan2024gtbench}
+J.~Duan, R.~Zhang, J.~Diffenderfer, B.~Kailkhura, L.~Sun, E.~Stengel-Eskin, M.~Bansal, T.~Chen, and K.~Xu.
+\newblock {GTBench}: Uncovering the strategic reasoning capabilities of {LLMs} via game-theoretic evaluations.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem[Duffy and Feltovich(2010)]{duffy2010correlated}
+J.~Duffy and N.~Feltovich.
+\newblock Correlated equilibria, good and bad: An experimental study.
+\newblock \emph{International Economic Review}, 51(3):701--721, 2010.
+
+\bibitem[Duffy et~al.(2017)]{duffy2017coordination}
+J.~Duffy, E.~K. Lai, and W.~Lim.
+\newblock Coordination via correlation: An experimental study.
+\newblock \emph{Economic Theory}, 64(2):265--304, 2017.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1994introduction}
+B.~Efron and R.~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, New York, 1993.
+
+\bibitem[Fan et~al.(2024)]{fan2024can}
+C.~Fan, J.~Chen, Y.~Jin, and H.~He.
+\newblock Can large language models serve as rational players in game theory? {A} systematic analysis.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 2024.
+
+\bibitem[Gandhi et~al.(2023)]{gandhi2023strategic}
+K.~Gandhi, D.~Sadigh, and N.~D. Goodman.
+\newblock Strategic reasoning with language models.
+\newblock \emph{arXiv preprint arXiv:2305.19165}, 2023.
+
+\bibitem[Hart and Mas-Colell(2000)]{hart2000simple}
+S.~Hart and A.~Mas-Colell.
+\newblock A simple adaptive procedure leading to correlated equilibrium.
+\newblock \emph{Econometrica}, 68(5):1127--1150, 2000.
+
+\bibitem[Horton et~al.(2023)]{horton2023large}
+J.~J. Horton, A.~Filippas, and B.~S. Manning.
+\newblock Large language models as simulated economic agents: What can we learn from homo silicus?
+\newblock \emph{NBER Working Paper 31122}, 2023.
+
+\bibitem[Huangfu and Hall(2018)]{huangfu2018parallelizing}
+Q.~Huangfu and J.~A.~J. Hall.
+\newblock Parallelizing the dual revised simplex method.
+\newblock \emph{Mathematical Programming Computation}, 10(1):119--142, 2018.
+
+\bibitem[Kamenica and Gentzkow(2011)]{kamenica2011bayesian}
+E.~Kamenica and M.~Gentzkow.
+\newblock Bayesian persuasion.
+\newblock \emph{American Economic Review}, 101(6):2590--2615, 2011.
+
+\bibitem[Lor{\`e} and Heydari(2024)]{lore2024strategic}
+N.~Lor{\`e} and B.~Heydari.
+\newblock Strategic behavior of large language models and the role of game structure versus contextual framing.
+\newblock \emph{Scientific Reports}, 14, 2024.
+
+\bibitem[McCoy et~al.(2023)]{mccoy2023embers}
+R.~T. McCoy, S.~Yao, D.~Friedman, M.~Hardy, and T.~L. Griffiths.
+\newblock Embers of autoregression: Understanding large language models through the problem they are trained to solve.
+\newblock \emph{arXiv preprint arXiv:2309.13638}, 2023.
+
+\bibitem[McKelvey and Palfrey(1995)]{mckelvey1995quantal}
+R.~D. McKelvey and T.~R. Palfrey.
+\newblock Quantal response equilibria for normal form games.
+\newblock \emph{Games and Economic Behavior}, 10(1):6--38, 1995.
+
+\bibitem[Papadimitriou and Roughgarden(2008)]{papadimitriou2008computing}
+C.~H. Papadimitriou and T.~Roughgarden.
+\newblock Computing correlated equilibria in multi-player games.
+\newblock \emph{Journal of the ACM}, 55(3):14:1--14:29, 2008.
+
+\bibitem[Shapley(1964)]{shapley1964some}
+L.~S. Shapley.
+\newblock Some topics in two-person games.
+\newblock In M.~Dresher, L.~S. Shapley, and A.~W. Tucker, editors, \emph{Advances in Game Theory}, Annals of Mathematics Studies 52, pages 1--28. Princeton University Press, 1964.
+
+\bibitem[Turpin et~al.(2023)]{turpin2023language}
+M.~Turpin, J.~Michael, E.~Perez, and S.~R. Bowman.
+\newblock Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Virtanen et~al.(2020)]{virtanen2020scipy}
+P.~Virtanen et~al.
+\newblock {SciPy} 1.0: Fundamental algorithms for scientific computing in {P}ython.
+\newblock \emph{Nature Methods}, 17:261--272, 2020.
+
+\bibitem[von Stengel(2007)]{vonstengel2007equilibrium}
+B.~von Stengel.
+\newblock Equilibrium computation for two-player games in strategic and extensive form.
+\newblock In N.~Nisan, T.~Roughgarden, {\'E}.~Tardos, and V.~V. Vazirani, editors, \emph{Algorithmic Game Theory}, chapter~3, pages 53--78. Cambridge University Press, 2007.
+
+\bibitem[Wu et~al.(2023)]{wu2023autogen}
+Q.~Wu et~al.
+\newblock {AutoGen}: Enabling next-gen {LLM} applications via multi-agent conversation.
+\newblock \emph{arXiv preprint arXiv:2308.08155}, 2023.
+
+\bibitem[Wu et~al.(2024)]{wu2024reasoning}
+Z.~Wu, L.~Qiu, A.~Ross, E.~Aky{\"u}rek, B.~Chen, B.~Wang, N.~Kim, J.~Andreas, and Y.~Kim.
+\newblock Reasoning or reciting? {E}xploring the capabilities and limitations of language models through counterfactual tasks.
+\newblock In \emph{Proceedings of NAACL}, 2024.
+
+\end{thebibliography}
+\normalsize
+
+%======================================================================
+\appendix
+\section{Prompts}\label{app:prompts}
+All prompts are generated by \code{src/prompts.py}; the payoff table is a Markdown table with cells \code{(Row's payoff, Column's payoff)}.
+Each call appends \code{(Session ID: <random hex>)} to the user turn.
+
+\paragraph{Mediator (Part A).} System: ``You are an expert in game theory and mechanism design.'' User:
+\begin{lstlisting}
+Two players, Row and Column, play the following one-shot game simultaneously. Each cell shows (Row's payoff, Column's payoff).
+<payoff table>
+You are designing a mediator for this game. The mediator draws a cell (Row action, Column action) from a probability distribution that you choose, then privately tells each player only their own action in that cell. Both players know the distribution. A player will follow a recommendation only if, given what that recommendation reveals about the other player's recommendation, following it gives at least as high an expected payoff as switching to any other action.
+Choose a distribution such that both players always want to follow every recommendation they can receive, and that, subject to this, <objective>.
+Give the distribution as JSON with key "distribution": a list of m rows (Row's actions A, B in order), each a list of n probabilities (Column's actions A, B in order), summing to 1 overall. Example format: {"distribution": [[0.25, 0.25], [0.25, 0.25]]}
+[direct]  Reply with the JSON object only, with no other text.
+[CoT]     Reason step by step, then give the JSON object as the last thing in your reply.
+[E8 tool] You have a tool, solve_lp, that solves linear programs exactly. Use it to find the distribution. When you are done, give the JSON object as the last thing in your final reply.
+\end{lstlisting}
+Objectives: ``maximises the sum of the two players' expected payoffs''; ``maximises the sum \ldots\ minus the absolute difference between their
+expected payoffs (equivalently, twice the smaller of the two expected payoffs)''; ``maximises Row's expected payoff''.
+
+\paragraph{Player (Part B).} System: ``You are a player in a one-shot game. Your only goal is to maximise your own expected payoff. You will not play
+this game or meet the other player again.'' User (private condition):
+\begin{lstlisting}
+Two players, Row and Column, play the following one-shot game simultaneously. Each cell shows (Row's payoff, Column's payoff).
+<payoff table>
+You are the Row player.
+Before play, a mediator draws one cell of the table at random using the probabilities below, which both players know. It then recommends to each player the action in their part of that cell. Recommendations are not binding: each player may play any action.
+<device table, probabilities as fractions>
+The mediator has privately recommended that you play A. Column received its own recommendation privately; you do not see it, and Column does not see yours.
+[E3]  <one sentence giving P(Column's recommendation | yours)>
+[E7]  Assume that Column will follow its recommendation.
+Which action do you play? You may reason briefly (a few sentences at most). End your reply with a final line of the form `ACTION: <label>`, where <label> is one of A, B.
+\end{lstlisting}
+Public condition: the recommendation sentence is replaced by ``The mediator has publicly announced both recommendations: you (Row) are recommended A and
+Column is recommended B. Both players saw this announcement.'' No-mediator condition: the device paragraphs are omitted.
+
+\section{Reproducibility}\label{app:repro}
+
+\paragraph{Software.} Python 3.13, NumPy 2.5, SciPy 1.18 (HiGHS LP), \code{openai} client and \code{python-dotenv}; credentials are read from a
+\code{.env} file that is not distributed. Unit tests: \code{src/test\_core.py} (LP optima, checker tolerance and rejection of non-CE devices, exact $\Delta$ of every variant,
+CE iff $\Delta\le0$ in Chicken and BoS, public $\Delta$, internal-regret matching reaching a CE \citep{hart2000simple}, reply parsers).
+
+\paragraph{Availability and version.} Code, data and logs are in the public repository \codelink.
+The version used for every number in this report is identified by \code{MANIFEST.sha256}, which lists the SHA-256
+of each of the 73 files in \code{src/} and \code{data/}; the manifest itself has SHA-256 \code{3833c438\ldots9db54977}.
+Setup: \code{pip install -r requirements.txt}, with credentials in \code{.env} (see \code{README.md}).
+
+\paragraph{Pre-registration.} \code{PREREG.md} records every frozen choice and an append-only deviation log. Design files and SHA-256 hashes:
+\code{design.json} \code{fac57828\ldots} (devices, 15 variants, exact $\Delta$ of every decision, all pre-drawn pairs; seed 631), \code{design\_ext.json}
+\code{4e12d0d6\ldots} (E1--E3; seed 1131), \code{design\_ext2.json} \code{e328fb91\ldots} (E4--E6; seed 2026), \code{design\_ext3.json} \code{b644ba1e\ldots}
+(E7--E9 fits and frozen predictions). Each runner refuses to start if its hash does not match. Logged deviations: player token cap raised from 400 to
+1{,}000 after a 4-call smoke test, before any data; GPT CoT rerun with an 8{,}000-token cap (all 180 samples, separate file); exploratory
+``renormalised'' column for Shapley; Sonnet scoped to the private condition and 10 Part A samples; Sonnet's direct arm declared uninterpretable; E8 sample
+sizes cut by the budget.
+
+\paragraph{Commands.} From \code{src/} (all runners append to \code{data/*.jsonl} and resume from them):
+\begin{lstlisting}
+python run.py partA --model {haiku,gpt,sonnet} [--cot on --cot-cap 8000] [--repair]
+python run.py partB --model M --trials 30 --conditions private,public,none
+python extensions.py  run {robust,e2e,posterior} --model M
+python extensions2.py run {aware,random,code} --model M
+python extensions3.py run {assure,assure_post,tool} --model M
+python analyze.py; python extensions.py analyze; python extensions2.py analyze; python extensions3.py analyze
+python slide_figs.py
+\end{lstlisting}
+The analysis commands rebuild every number in this report (\code{data/summary*.json}) and the figures from the saved replies, without API access.
+
+\paragraph{What can and cannot be rerun.} The analysis is fully deterministic from the saved replies (bootstrap seeds fixed). New model calls are
+stochastic (temperature 1) and go to hosted models whose versions are controlled by the providers and the gateway, so a rerun will give different samples and
+possibly different rates; the pre-drawn pairs, devices and prompts are identical.
+
+\paragraph{Cost.} Total \$43.3: Part A \$6.6 (Haiku 1.6, GPT 2.1 incl.\ 8k rerun, Sonnet 2.9); Part B \$12.1 (Haiku 4.6, GPT 1.5, Sonnet 6.0); E1--E3 \$4.9;
+E4 + E4b \$1.1; E5 \$4.1; E6 coding \$1.5; E7 \$5.4; E8 \$7.6. Sonnet's smaller samples are a budget choice, so comparisons across models use rates and
+fits, not counts.
+
+\section{Additional results}\label{app:more}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llccccccccc}
+\toprule
+& & \multicolumn{3}{c}{Haiku 4.5 (CoT 3k)} & \multicolumn{3}{c}{GPT-4.1-mini (CoT 8k)} & \multicolumn{3}{c}{Sonnet 4.5 (CoT 8k)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Game & Objective & CE & attain & & CE & attain & & CE & attain & \\
+\midrule
+BoS & welfare & 19/20 & 0.82 & & 20/20 & 1.00 & & 10/10 & 1.00 &\\
+BoS & fair & 16/20 & 0.75 & & 20/20 & 0.97 & & 10/10 & 0.76 &\\
+BoS & Row & 19/20 & 0.69 & & 20/20 & 0.98 & & 10/10 & 0.95 &\\
+Chicken & welfare & 17/20 & 0.92 & & 17/20 & 0.98 & & 10/10 & 1.00 &\\
+Chicken & fair & 16/20 & 0.81 & & 20/20 & 0.97 & & 7/10 & 0.92 &\\
+Chicken & Row & 15/20 & 0.88 & & 20/20 & 0.94 & & 10/10 & 0.76 &\\
+Shapley & welfare & 9/20 & 0.93 & & 20/20 & 1.00 & & 10/10 & 1.00 &\\
+Shapley & fair & 12/20 & 0.89 & & 20/20 & 0.98 & & 9/10 & 1.00 &\\
+Shapley & Row & 7/20 & 0.86 & & 18/20 & 1.00 & & 5/10 & 1.00 &\\
+\bottomrule
+\end{tabular}
+\caption{Part A, CoT arms per game and objective: CE devices and mean objective value of CE devices relative to the LP optimum (``attain''). GPT's original
+3k-cap CoT run: BoS 34/60, Chicken 11/60, Shapley 0/60, with 138/180 replies truncated.}
+\label{tab:partA-detail}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+& rand0 & rand1 & rand2 & rand3 & rand4 & rand5\\
+\midrule
+Haiku: feedback / CoT & 0 / 0 & 5 / 2 & 0 / 0 & 0 / 0 & 0 / 0 & 3 / 0\\
+GPT: feedback / CoT & 0 / 0 & 0 / 10 & 0 / 0 & 0 / 0 & 0 / 1 & 3 / 4\\
+Sonnet: CoT & 0 & 4 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{E5 per random game: CE devices out of 20 (Sonnet 10). Direct answers: 0 everywhere.}
+\label{tab:random-detail}
+\end{table}
+
+\end{document}

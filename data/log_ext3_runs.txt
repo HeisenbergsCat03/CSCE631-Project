@@ -1,0 +1,95 @@
+=== start Wed Nov 25 12:38:15 PM CST 2026
+120 jobs -> ext2_aware_Claude_Sonnet_4.5.jsonl; budget cap $1.50
+  25/120  spent $0.167
+  50/120  spent $0.338
+  75/120  spent $0.507
+  100/120  spent $0.674
+done; spent $0.813
+600 jobs -> ext3_assure_gpt-4.1-mini.jsonl; budget cap $1.00
+  25/600  spent $0.014
+  50/600  spent $0.029
+  75/600  spent $0.043
+  100/600  spent $0.057
+  125/600  spent $0.072
+  150/600  spent $0.085
+  175/600  spent $0.100
+  200/600  spent $0.115
+  225/600  spent $0.130
+  250/600  spent $0.144
+  275/600  spent $0.159
+  300/600  spent $0.173
+  325/600  spent $0.182
+  350/600  spent $0.191
+  375/600  spent $0.198
+  400/600  spent $0.207
+  425/600  spent $0.215
+  450/600  spent $0.224
+  475/600  spent $0.233
+  500/600  spent $0.241
+  525/600  spent $0.250
+  550/600  spent $0.258
+  575/600  spent $0.267
+  600/600  spent $0.276
+done; spent $0.276
+600 jobs -> ext3_assure_Claude-Haiku-4.5.jsonl; budget cap $2.50
+  25/600  spent $0.056
+  50/600  spent $0.116
+  75/600  spent $0.176
+  100/600  spent $0.234
+  125/600  spent $0.289
+  150/600  spent $0.346
+  175/600  spent $0.400
+  200/600  spent $0.458
+  225/600  spent $0.513
+  250/600  spent $0.573
+  275/600  spent $0.631
+  300/600  spent $0.686
+  325/600  spent $0.728
+  350/600  spent $0.768
+  375/600  spent $0.806
+  400/600  spent $0.846
+  425/600  spent $0.888
+  450/600  spent $0.926
+  475/600  spent $0.965
+  500/600  spent $1.006
+  525/600  spent $1.045
+  550/600  spent $1.082
+  575/600  spent $1.126
+  600/600  spent $1.166
+done; spent $1.166
+120 jobs -> ext3_tool_gpt-4.1-mini.jsonl; budget cap $2.00
+  25/120  spent $0.075
+  50/120  spent $0.168
+  75/120  spent $0.265
+  100/120  spent $0.339
+done; spent $0.391
+120 jobs -> ext3_tool_Claude-Haiku-4.5.jsonl; budget cap $4.00
+  25/120  spent $1.520
+  50/120  spent $3.134
+budget cap reached at $4.044
+600 jobs -> ext3_assure_post_Claude-Haiku-4.5.jsonl; budget cap $2.50
+  25/600  spent $0.046
+  50/600  spent $0.096
+  75/600  spent $0.142
+  100/600  spent $0.189
+  125/600  spent $0.239
+  150/600  spent $0.286
+  175/600  spent $0.334
+  200/600  spent $0.380
+  225/600  spent $0.425
+  250/600  spent $0.473
+  275/600  spent $0.522
+  300/600  spent $0.570
+  325/600  spent $0.602
+  350/600  spent $0.639
+  375/600  spent $0.672
+  400/600  spent $0.704
+  425/600  spent $0.742
+  450/600  spent $0.777
+  475/600  spent $0.811
+  500/600  spent $0.846
+  525/600  spent $0.880
+  550/600  spent $0.912
+  575/600  spent $0.945
+  600/600  spent $0.981
+done; spent $0.981

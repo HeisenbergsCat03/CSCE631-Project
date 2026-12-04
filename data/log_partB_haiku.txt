@@ -1,0 +1,27 @@
+600 jobs -> partB_Claude-Haiku-4.5.jsonl; budget cap $1.50
+  25/600  spent $0.071
+  50/600  spent $0.145
+  75/600  spent $0.214
+  100/600  spent $0.281
+  125/600  spent $0.339
+  150/600  spent $0.398
+  175/600  spent $0.456
+  200/600  spent $0.520
+  225/600  spent $0.572
+  250/600  spent $0.627
+  275/600  spent $0.685
+  300/600  spent $0.739
+  325/600  spent $0.787
+  350/600  spent $0.839
+  375/600  spent $0.891
+  400/600  spent $0.939
+  425/600  spent $1.018
+  450/600  spent $1.102
+  475/600  spent $1.185
+  500/600  spent $1.263
+  525/600  spent $1.332
+  550/600  spent $1.402
+  575/600  spent $1.472
+budget cap reached at $1.502
+14 jobs -> partB_Claude-Haiku-4.5.jsonl; budget cap $0.10
+done; spent $0.040

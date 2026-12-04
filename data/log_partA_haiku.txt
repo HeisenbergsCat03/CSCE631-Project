@@ -1,0 +1,16 @@
+360 jobs -> partA_Claude-Haiku-4.5.jsonl; budget cap $2.00
+  25/360  spent $0.075
+  50/360  spent $0.198
+  75/360  spent $0.339
+  100/360  spent $0.418
+  125/360  spent $0.552
+  150/360  spent $0.633
+  175/360  spent $0.706
+  200/360  spent $0.841
+  225/360  spent $0.902
+  250/360  spent $1.037
+  275/360  spent $1.156
+  300/360  spent $1.248
+  325/360  spent $1.390
+  350/360  spent $1.502
+done; spent $1.561

@@ -1,0 +1,17 @@
+360 jobs -> partA_gpt-4.1-mini.jsonl; budget cap $0.60
+  25/360  spent $0.033
+  50/360  spent $0.107
+  75/360  spent $0.192
+  100/360  spent $0.228
+  125/360  spent $0.306
+  150/360  spent $0.367
+  175/360  spent $0.401
+  200/360  spent $0.493
+  225/360  spent $0.537
+budget cap reached at $0.601
+116 jobs -> partA_gpt-4.1-mini.jsonl; budget cap $0.35
+  25/116  spent $0.070
+  50/116  spent $0.140
+  75/116  spent $0.230
+  100/116  spent $0.288
+budget cap reached at $0.352

@@ -1,0 +1,50 @@
+=== start Tue Nov 24 04:35:20 PM CST 2026
+900 jobs -> partB_Claude_Sonnet_4.5.jsonl; budget cap $9.00
+  25/900  spent $0.184
+  50/900  spent $0.375
+  75/900  spent $0.566
+  100/900  spent $0.752
+  125/900  spent $0.931
+  150/900  spent $1.116
+  175/900  spent $1.304
+  200/900  spent $1.482
+  225/900  spent $1.660
+  250/900  spent $1.837
+  275/900  spent $2.013
+  300/900  spent $2.178
+  325/900  spent $2.309
+  350/900  spent $2.442
+  375/900  spent $2.574
+  400/900  spent $2.706
+  425/900  spent $2.848
+  450/900  spent $2.990
+  475/900  spent $3.133
+  500/900  spent $3.274
+  525/900  spent $3.410
+  550/900  spent $3.545
+  575/900  spent $3.680
+  600/900  spent $3.817
+  625/900  spent $3.995
+  650/900  spent $4.179
+  675/900  spent $4.365
+  700/900  spent $4.554
+  725/900  spent $4.734
+  750/900  spent $4.916
+  775/900  spent $5.096
+  800/900  spent $5.274
+  825/900  spent $5.457
+  850/900  spent $5.637
+  875/900  spent $5.813
+  900/900  spent $5.995
+done; spent $5.995
+90 jobs -> partA_Claude_Sonnet_4.5.jsonl; budget cap $2.00
+  25/90  spent $0.326
+  50/90  spent $0.590
+  75/90  spent $0.860
+done; spent $1.094
+90 jobs -> partA_Claude_Sonnet_4.5_cot8000.jsonl; budget cap $4.00
+  25/90  spent $0.530
+  50/90  spent $1.050
+  75/90  spent $1.552
+done; spent $1.846
+=== ALL DONE Tue Nov 24 04:58:45 PM CST 2026

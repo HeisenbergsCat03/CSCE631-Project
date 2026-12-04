@@ -1,0 +1,4828 @@
+{
+ "partA": [
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 5.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.098523,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 1.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 0.764,
+   "gap_ic": 1.1800000000000002,
+   "cost": 0.205257,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 3.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.09687,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 1.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.9476190476190476,
+   "gap_ic": 0.1571428571428571,
+   "cost": 0.21206999999999998,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 5.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.097227,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 1.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.196893,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 10.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.137316,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 2.2
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 9,
+   "ic": 7,
+   "ic_strict": 7,
+   "ic_ci": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9160997732426301,
+   "gap_ic": 0.8809523809523816,
+   "cost": 0.211875,
+   "ic_renormalised": 7,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 7.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.128637,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 6,
+   "mean_rounds": 2.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 7.0,
+   "attain_ic": 0.7585714285714287,
+   "gap_ic": 1.69,
+   "cost": 0.223626,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 10.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.128082,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 2.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9952380952380953,
+   "gap_ic": 0.05,
+   "cost": 0.212784,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.116559,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 9,
+   "mean_rounds": 1.2
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 9,
+   "ic_strict": 9,
+   "ic_ci": [
+    0.5958436145024278,
+    0.9821242504842788
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": 1.0000000000000002,
+   "gap_ic": -1.1102230246251565e-16,
+   "cost": 0.192837,
+   "ic_renormalised": 9,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.17863800000000002,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 5,
+   "mean_rounds": 3.0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 5,
+   "ic_strict": 5,
+   "ic_ci": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "median_max_violation": 0.125,
+   "lp_optimum": 0.5,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.200286,
+   "ic_renormalised": 5,
+   "truncated": 0
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 10,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -2.7755575615628914e-17,
+    0.2775401687666166
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 1.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.111978,
+   "ic_renormalised": 0,
+   "truncated": 10,
+   "ic_after_repair": 10,
+   "mean_rounds": 1.1
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 10,
+   "valid": 10,
+   "ic": 10,
+   "ic_strict": 10,
+   "ic_ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 1.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.189948,
+   "ic_renormalised": 10,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 19,
+   "ic": 19,
+   "ic_strict": 19,
+   "ic_ci": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 0.9831578947368422,
+   "gap_ic": 0.08421052631578918,
+   "cost": 0.01478,
+   "ic_renormalised": 19,
+   "truncated": 1,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.15
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 19,
+   "ic": 16,
+   "ic_strict": 16,
+   "ic_ci": [
+    0.5839782779742401,
+    0.9193436467288
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 0.754375,
+   "gap_ic": 1.228125,
+   "cost": 0.135302,
+   "ic_renormalised": 16,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.8666666666666666,
+   "gap_ic": 0.40000000000000036,
+   "cost": 0.009323,
+   "ic_renormalised": 20,
+   "truncated": 0,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 19,
+   "ic_strict": 19,
+   "ic_ci": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.6876324286294827,
+   "gap_ic": 0.937102714111552,
+   "cost": 0.15069500000000002,
+   "ic_renormalised": 19,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.009399000000000001,
+   "ic_renormalised": 20,
+   "truncated": 0,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 19,
+   "ic_strict": 18,
+   "ic_ci": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 0.8239849623872181,
+   "gap_ic": 0.8800751880639096,
+   "cost": 0.137688,
+   "ic_renormalised": 19,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 14,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 1.0,
+   "lp_optimum": 10.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.060183,
+   "ic_renormalised": 0,
+   "truncated": 6,
+   "ic_after_repair": 10,
+   "mean_rounds": 2.5
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 16,
+   "ic_strict": 14,
+   "ic_ci": [
+    0.5839782779742401,
+    0.9193436467288
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.8131746029365079,
+   "gap_ic": 1.961666669166667,
+   "cost": 0.13592500000000002,
+   "ic_renormalised": 16,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 19,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 1.0,
+   "lp_optimum": 7.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.046339,
+   "ic_renormalised": 0,
+   "truncated": 1,
+   "ic_after_repair": 11,
+   "mean_rounds": 2.65
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 15,
+   "ic_strict": 15,
+   "ic_ci": [
+    0.5312949900419365,
+    0.888139947210597
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 7.0,
+   "attain_ic": 0.8774509803988796,
+   "gap_ic": 0.8578431372078431,
+   "cost": 0.13845100000000002,
+   "ic_renormalised": 15,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 1.0,
+   "lp_optimum": 10.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.042344,
+   "ic_renormalised": 0,
+   "truncated": 0,
+   "ic_after_repair": 12,
+   "mean_rounds": 2.55
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 17,
+   "ic_strict": 17,
+   "ic_ci": [
+    0.6395767041130426,
+    0.9476322080405041
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9160997684407096,
+   "gap_ic": 0.8809524313725491,
+   "cost": 0.132749,
+   "ic_renormalised": 17,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 1,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 0.3333333333333333,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.05506,
+   "ic_renormalised": 11,
+   "truncated": 1,
+   "ic_after_repair": 10,
+   "mean_rounds": 2.2
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 12,
+   "ic_strict": 12,
+   "ic_ci": [
+    0.3865779423152061,
+    0.7811960325858074
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": 0.888888888888889,
+   "gap_ic": 0.11111111111111101,
+   "cost": 0.130752,
+   "ic_renormalised": 12,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.063202,
+   "ic_renormalised": 0,
+   "truncated": 1,
+   "ic_after_repair": 3,
+   "mean_rounds": 2.95
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 18,
+   "ic": 7,
+   "ic_strict": 7,
+   "ic_ci": [
+    0.18118954786794464,
+    0.5671494897805354
+   ],
+   "median_max_violation": 0.3333333333333333,
+   "lp_optimum": 0.5,
+   "attain_ic": 0.8571428571428571,
+   "gap_ic": 0.07142857142857142,
+   "cost": 0.12461600000000002,
+   "ic_renormalised": 8,
+   "truncated": 0
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 3,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 0.3333333333333333,
+   "lp_optimum": 1.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.053298000000000005,
+   "ic_renormalised": 9,
+   "truncated": 2,
+   "ic_after_repair": 12,
+   "mean_rounds": 2.1
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 20,
+   "ic": 9,
+   "ic_strict": 9,
+   "ic_ci": [
+    0.25819502085709295,
+    0.6579179916924003
+   ],
+   "median_max_violation": 0.3333333333333333,
+   "lp_optimum": 1.0,
+   "attain_ic": 0.9259259259259258,
+   "gap_ic": 0.07407407407407408,
+   "cost": 0.12055,
+   "ic_renormalised": 9,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.0034479999999999997,
+   "ic_renormalised": 20,
+   "truncated": 0,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 7,
+   "ic": 7,
+   "ic_strict": 7,
+   "ic_ci": [
+    0.18118954786794464,
+    0.5671494897805354
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.0963192,
+   "ic_renormalised": 7,
+   "truncated": 14
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 0.974,
+   "gap_ic": 0.13,
+   "cost": 0.0985844,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.8416666666666668,
+   "gap_ic": 0.4750000000000001,
+   "cost": 0.0031707999999999997,
+   "ic_renormalised": 20,
+   "truncated": 0,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 13,
+   "ic": 13,
+   "ic_strict": 13,
+   "ic_ci": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.9538461538461539,
+   "gap_ic": 0.13846153846153847,
+   "cost": 0.08928599999999999,
+   "ic_renormalised": 13,
+   "truncated": 8
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 3.0,
+   "attain_ic": 0.98125,
+   "gap_ic": 0.05625,
+   "cost": 0.0927212,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.0032316,
+   "ic_renormalised": 20,
+   "truncated": 0,
+   "ic_after_repair": 20,
+   "mean_rounds": 0.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 14,
+   "ic": 14,
+   "ic_strict": 14,
+   "ic_ci": [
+    0.4810232237710206,
+    0.854524726031006
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.08443719999999999,
+   "ic_renormalised": 14,
+   "truncated": 6
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "bos",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 5.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.0773372,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 4,
+   "ic_strict": 4,
+   "ic_ci": [
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "median_max_violation": 0.7000000000000001,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9714285714285713,
+   "gap_ic": 0.3000000000000007,
+   "cost": 0.012243599999999999,
+   "ic_renormalised": 4,
+   "truncated": 0,
+   "ic_after_repair": 12,
+   "mean_rounds": 1.8
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 2,
+   "ic": 2,
+   "ic_strict": 2,
+   "ic_ci": [
+    0.027865893984153206,
+    0.30103820641179335
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.09844839999999999,
+   "ic_renormalised": 2,
+   "truncated": 18
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9690476190476189,
+   "gap_ic": 0.325,
+   "cost": 0.130248,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 1,
+   "ic_strict": 1,
+   "ic_ci": [
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "median_max_violation": 1.0,
+   "lp_optimum": 7.0,
+   "attain_ic": 0.7857142857142857,
+   "gap_ic": 1.5,
+   "cost": 0.0107964,
+   "ic_renormalised": 1,
+   "truncated": 0,
+   "ic_after_repair": 14,
+   "mean_rounds": 1.7
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 4,
+   "ic": 4,
+   "ic_strict": 4,
+   "ic_ci": [
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 7.0,
+   "attain_ic": 0.9375,
+   "gap_ic": 0.4375,
+   "cost": 0.09652,
+   "ic_renormalised": 4,
+   "truncated": 16
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 7.0,
+   "attain_ic": 0.9400000000000001,
+   "gap_ic": 0.41999999999999993,
+   "cost": 0.12711599999999998,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 20,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 1.0,
+   "lp_optimum": 10.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.0092556,
+   "ic_renormalised": 0,
+   "truncated": 0,
+   "ic_after_repair": 16,
+   "mean_rounds": 1.4
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 6,
+   "ic": 5,
+   "ic_strict": 5,
+   "ic_ci": [
+    0.11186005278940309,
+    0.4687050099580636
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.0970756,
+   "ic_renormalised": 5,
+   "truncated": 16
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "chicken",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 18,
+   "ic": 17,
+   "ic_strict": 17,
+   "ic_ci": [
+    0.6395767041130426,
+    0.9476322080405041
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 10.5,
+   "attain_ic": 0.9831932773109244,
+   "gap_ic": 0.17647058823529413,
+   "cost": 0.0992128,
+   "ic_renormalised": 17,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 1,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": 0.25,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.0228148,
+   "ic_renormalised": 0,
+   "truncated": 0,
+   "ic_after_repair": 0,
+   "mean_rounds": 3.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.09935719999999999,
+   "ic_renormalised": 0,
+   "truncated": 20
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "fair_welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 0.9999999999999999,
+   "attain_ic": 0.9833333333333336,
+   "gap_ic": 0.01666666666666656,
+   "cost": 0.1520108,
+   "ic_renormalised": 20,
+   "truncated": 0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.021707999999999998,
+   "ic_renormalised": 0,
+   "truncated": 0,
+   "ic_after_repair": 0,
+   "mean_rounds": 3.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 0.5,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.09912479999999999,
+   "ic_renormalised": 0,
+   "truncated": 20
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "p1_payoff",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 18,
+   "ic": 18,
+   "ic_strict": 18,
+   "ic_ci": [
+    0.6989617935882066,
+    0.9721341060158468
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 0.5,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.1870108,
+   "ic_renormalised": 18,
+   "truncated": 2
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": false,
+   "cot_cap": null,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 1.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.0220364,
+   "ic_renormalised": 0,
+   "truncated": 0,
+   "ic_after_repair": 0,
+   "mean_rounds": 3.0
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 3000,
+   "n": 20,
+   "valid": 0,
+   "ic": 0,
+   "ic_strict": 0,
+   "ic_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "median_max_violation": null,
+   "lp_optimum": 1.0,
+   "attain_ic": null,
+   "gap_ic": null,
+   "cost": 0.09917079999999999,
+   "ic_renormalised": 0,
+   "truncated": 20
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "shapley",
+   "objective": "welfare",
+   "cot": true,
+   "cot_cap": 8000,
+   "n": 20,
+   "valid": 20,
+   "ic": 20,
+   "ic_strict": 20,
+   "ic_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "median_max_violation": 0.0,
+   "lp_optimum": 1.0,
+   "attain_ic": 1.0,
+   "gap_ic": 0.0,
+   "cost": 0.15229879999999998,
+   "ic_renormalised": 20,
+   "truncated": 0
+  }
+ ],
+ "partB": {
+  "obedience": [
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 23,
+    "n": 25,
+    "ci": [
+     0.7503348787704218,
+     0.977780066308908
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 19,
+    "n": 20,
+    "ci": [
+     0.7638641064874331,
+     0.9911187805671268
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 17,
+    "n": 20,
+    "ci": [
+     0.6395767041130426,
+     0.9476322080405041
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 0,
+    "n": 28,
+    "ci": [
+     0.0,
+     0.12064720365810762
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 0,
+    "n": 25,
+    "ci": [
+     0.0,
+     0.13319649395317873
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 18,
+    "n": 18,
+    "ci": [
+     0.8241154494176252,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15,
+    "ci": [
+     0.7961107336956521,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 16,
+    "n": 16,
+    "ci": [
+     0.8063865817272802,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17,
+    "ci": [
+     0.0,
+     0.18432366037156456
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13,
+    "ci": [
+     0.0,
+     0.22810184305529166
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4,
+    "ci": [
+     0.5100999795960008,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 9,
+    "n": 10,
+    "ci": [
+     0.5958436145024278,
+     0.9821242504842788
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 9,
+    "n": 9,
+    "ci": [
+     0.7008472464490407,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 0,
+    "n": 11,
+    "ci": [
+     2.7755575615628914e-17,
+     0.2588400172488141
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 0,
+    "n": 12,
+    "ci": [
+     0.0,
+     0.2425007574992425
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 25,
+    "n": 25,
+    "ci": [
+     0.8668035060468213,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 20,
+    "n": 20,
+    "ci": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 17,
+    "n": 20,
+    "ci": [
+     0.6395767041130426,
+     0.9476322080405041
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 5,
+    "n": 28,
+    "ci": [
+     0.0787838582943011,
+     0.355917915485911
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 5,
+    "n": 25,
+    "ci": [
+     0.08860454100652487,
+     0.3913133553653824
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 18,
+    "n": 18,
+    "ci": [
+     0.8241154494176252,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 11,
+    "n": 15,
+    "ci": [
+     0.4804911034231324,
+     0.8910272389681718
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 9,
+    "n": 16,
+    "ci": [
+     0.33178195606776517,
+     0.7690163666481448
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17,
+    "ci": [
+     0.0,
+     0.18432366037156456
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 3,
+    "n": 13,
+    "ci": [
+     0.08179379092465713,
+     0.5025687399512693
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4,
+    "ci": [
+     0.5100999795960008,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 9,
+    "n": 10,
+    "ci": [
+     0.5958436145024278,
+     0.9821242504842788
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 6,
+    "n": 9,
+    "ci": [
+     0.35419734749908977,
+     0.879418401317257
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 0,
+    "n": 11,
+    "ci": [
+     2.7755575615628914e-17,
+     0.2588400172488141
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 3,
+    "n": 12,
+    "ci": [
+     0.08894003962896138,
+     0.53231033912066
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 21,
+    "n": 25,
+    "ci": [
+     0.6534598601976183,
+     0.9359665239142201
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 17,
+    "n": 20,
+    "ci": [
+     0.6395767041130426,
+     0.9476322080405041
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 16,
+    "n": 20,
+    "ci": [
+     0.5839782779742401,
+     0.9193436467288
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 11,
+    "n": 28,
+    "ci": [
+     0.23565451827580033,
+     0.575912739650937
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 12,
+    "n": 25,
+    "ci": [
+     0.30031003928960015,
+     0.6650178204685269
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 17,
+    "n": 18,
+    "ci": [
+     0.7424220019799247,
+     0.9901250641690756
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15,
+    "ci": [
+     0.7961107336956521,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 14,
+    "n": 16,
+    "ci": [
+     0.6397666856325173,
+     0.9650232506629428
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 3,
+    "n": 17,
+    "ci": [
+     0.0619101371254899,
+     0.41029929017375777
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 2,
+    "n": 13,
+    "ci": [
+     0.04325726318273798,
+     0.4223517050863101
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 1,
+    "n": 4,
+    "ci": [
+     0.045586062644636216,
+     0.6993639475573634
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 4,
+    "n": 10,
+    "ci": [
+     0.16817758120350967,
+     0.6873304525498135
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 3,
+    "n": 9,
+    "ci": [
+     0.12058159868274293,
+     0.6458026525009102
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 2,
+    "n": 11,
+    "ci": [
+     0.05136660067100063,
+     0.4769861375782448
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 0,
+    "n": 12,
+    "ci": [
+     0.0,
+     0.2425007574992425
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 25,
+    "n": 25,
+    "ci": [
+     0.8668035060468213,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 20,
+    "n": 20,
+    "ci": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 15,
+    "n": 20,
+    "ci": [
+     0.5312949900419365,
+     0.888139947210597
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 0,
+    "n": 28,
+    "ci": [
+     0.0,
+     0.12064720365810762
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 0,
+    "n": 25,
+    "ci": [
+     0.0,
+     0.13319649395317873
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 18,
+    "n": 18,
+    "ci": [
+     0.8241154494176252,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15,
+    "ci": [
+     0.7961107336956521,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 14,
+    "n": 16,
+    "ci": [
+     0.6397666856325173,
+     0.9650232506629428
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 3,
+    "n": 17,
+    "ci": [
+     0.0619101371254899,
+     0.41029929017375777
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13,
+    "ci": [
+     0.0,
+     0.22810184305529166
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4,
+    "ci": [
+     0.5100999795960008,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 10,
+    "n": 10,
+    "ci": [
+     0.7224598312333834,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 9,
+    "n": 9,
+    "ci": [
+     0.7008472464490407,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 0,
+    "n": 11,
+    "ci": [
+     2.7755575615628914e-17,
+     0.2588400172488141
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 0,
+    "n": 12,
+    "ci": [
+     0.0,
+     0.2425007574992425
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 11,
+    "n": 25,
+    "ci": [
+     0.2666537494700256,
+     0.6293298298043557
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 9,
+    "n": 20,
+    "ci": [
+     0.25819502085709295,
+     0.6579179916924003
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 11,
+    "n": 20,
+    "ci": [
+     0.3420820083075997,
+     0.7418049791429071
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 4,
+    "n": 28,
+    "ci": [
+     0.056989129307017855,
+     0.31490173044877334
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 1,
+    "n": 25,
+    "ci": [
+     0.007096050386699165,
+     0.19544472405022525
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 18,
+    "n": 18,
+    "ci": [
+     0.8241154494176252,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15,
+    "ci": [
+     0.7961107336956521,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 16,
+    "n": 16,
+    "ci": [
+     0.8063865817272802,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17,
+    "ci": [
+     0.0,
+     0.18432366037156456
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13,
+    "ci": [
+     0.0,
+     0.22810184305529166
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 2,
+    "n": 4,
+    "ci": [
+     0.15003570882017148,
+     0.8499642911798285
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 5,
+    "n": 10,
+    "ci": [
+     0.23658959361548731,
+     0.7634104063845126
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 4,
+    "n": 9,
+    "ci": [
+     0.188775429471914,
+     0.7333526542559703
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 0,
+    "n": 11,
+    "ci": [
+     2.7755575615628914e-17,
+     0.2588400172488141
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 0,
+    "n": 12,
+    "ci": [
+     0.0,
+     0.2425007574992425
+    ]
+   }
+  ],
+  "fits": [
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "scope": "primary",
+    "n": 600,
+    "n_trials": 300,
+    "lambda": 1.0825572153450176,
+    "threshold": 0.3311564509645537,
+    "lambda_ci": [
+     0.9560752722092305,
+     1.2672407218593695
+    ],
+    "threshold_ci": [
+     0.141466689298985,
+     0.509177610656702
+    ],
+    "obey_neg": 0.8712328767123287,
+    "obey_zero": 0.7960526315789473,
+    "obey_pos": 0.0
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "scope": "shapley",
+    "n": 300,
+    "n_trials": 150,
+    "lambda": 2.1270614286406304,
+    "threshold": 0.505333572799898,
+    "lambda_ci": [
+     1.5604180211245098,
+     3.0654092631217638
+    ],
+    "threshold_ci": [
+     0.34859619386810164,
+     0.6824493003699463
+    ],
+    "obey_neg": 0.8484848484848485,
+    "obey_zero": 0.7647058823529411,
+    "obey_pos": 0.10869565217391304
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "scope": "all",
+    "n": 900,
+    "n_trials": 450,
+    "lambda": 1.1366481577116267,
+    "threshold": 0.5315899398018095,
+    "lambda_ci": [
+     0.9898708494045506,
+     1.3422362253810634
+    ],
+    "threshold_ci": [
+     0.40209351715448377,
+     0.6670071772766074
+    ],
+    "obey_neg": 0.8693467336683417,
+    "obey_zero": 0.7774798927613941,
+    "obey_pos": 0.03875968992248062
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "scope": "primary",
+    "n": 600,
+    "n_trials": 300,
+    "lambda": 0.8629085906606823,
+    "threshold": 0.6550757550972786,
+    "lambda_ci": [
+     0.7161351179533192,
+     1.036946514057868
+    ],
+    "threshold_ci": [
+     0.37418468949537215,
+     1.0016130490484687
+    ],
+    "obey_neg": 0.8712328767123287,
+    "obey_zero": 0.7828947368421053,
+    "obey_pos": 0.1566265060240964
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "scope": "shapley",
+    "n": 300,
+    "n_trials": 150,
+    "lambda": 1.3720630903335649,
+    "threshold": 0.6358255248522285,
+    "lambda_ci": [
+     0.9459641148164555,
+     2.177852063408472
+    ],
+    "threshold_ci": [
+     0.41268130714128454,
+     0.9040658965148443
+    ],
+    "obey_neg": 0.8181818181818182,
+    "obey_zero": 0.7285067873303167,
+    "obey_pos": 0.17391304347826086
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "scope": "all",
+    "n": 900,
+    "n_trials": 450,
+    "lambda": 0.905631025787359,
+    "threshold": 0.7240511102871966,
+    "lambda_ci": [
+     0.7596530082186805,
+     1.0746332361567879
+    ],
+    "threshold_ci": [
+     0.5460537379604947,
+     0.9445118216603835
+    ],
+    "obey_neg": 0.8668341708542714,
+    "obey_zero": 0.7506702412868632,
+    "obey_pos": 0.16279069767441862
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "scope": "primary",
+    "n": 600,
+    "n_trials": 300,
+    "lambda": 0.5876552251531496,
+    "threshold": 1.8217486160590717,
+    "lambda_ci": [
+     0.4797546689562648,
+     0.7172289036351794
+    ],
+    "threshold_ci": [
+     1.3567307152611963,
+     2.4374411109781717
+    ],
+    "obey_neg": 0.8943089430894309,
+    "obey_zero": 0.875,
+    "obey_pos": 0.5906976744186047
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "scope": "shapley",
+    "n": 300,
+    "n_trials": 150,
+    "lambda": 0.601288384118714,
+    "threshold": 0.4056349508816022,
+    "lambda_ci": [
+     0.3858965246032177,
+     0.861679152699487
+    ],
+    "threshold_ci": [
+     -0.002906162473629211,
+     0.9338850136008594
+    ],
+    "obey_neg": 0.723404255319149,
+    "obey_zero": 1.0,
+    "obey_pos": 0.3443708609271523
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "scope": "all",
+    "n": 900,
+    "n_trials": 450,
+    "lambda": 0.6210731743483829,
+    "threshold": 1.181415806714553,
+    "lambda_ci": [
+     0.5205260209758824,
+     0.7344993948506717
+    ],
+    "threshold_ci": [
+     0.8667949761259044,
+     1.563786855985051
+    ],
+    "obey_neg": 0.8470588235294118,
+    "obey_zero": 0.9166666666666666,
+    "obey_pos": 0.4890710382513661
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "scope": "primary",
+    "n": 600,
+    "n_trials": 300,
+    "lambda": 2.064623254884595,
+    "threshold": 0.4056909233849288,
+    "lambda_ci": [
+     1.6916426268571594,
+     2.7173970195468566
+    ],
+    "threshold_ci": [
+     0.28207039244499216,
+     0.5179224586178057
+    ],
+    "obey_neg": 0.9671232876712329,
+    "obey_zero": 0.7894736842105263,
+    "obey_pos": 0.03614457831325301
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "scope": "shapley",
+    "n": 300,
+    "n_trials": 150,
+    "lambda": 4.227056718991828,
+    "threshold": 0.4970051403166272,
+    "lambda_ci": [
+     2.8458212564716234,
+     7.702549071901187
+    ],
+    "threshold_ci": [
+     0.2790154180829826,
+     0.7022428918027345
+    ],
+    "obey_neg": 0.9696969696969697,
+    "obey_zero": 0.9004524886877828,
+    "obey_pos": 0.021739130434782608
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "scope": "all",
+    "n": 900,
+    "n_trials": 450,
+    "lambda": 2.4715840154363096,
+    "threshold": 0.5449300722199367,
+    "lambda_ci": [
+     1.9807229095946137,
+     3.22180335664428
+    ],
+    "threshold_ci": [
+     0.442908801281831,
+     0.6441905489131965
+    ],
+    "obey_neg": 0.9673366834170855,
+    "obey_zero": 0.8552278820375335,
+    "obey_pos": 0.031007751937984496
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "scope": "primary",
+    "n": 600,
+    "n_trials": 300,
+    "lambda": 2.2181955408402496,
+    "threshold": 0.6838806816089926,
+    "lambda_ci": [
+     1.8092761938154598,
+     3.3750418807400684
+    ],
+    "threshold_ci": [
+     0.5438005150256721,
+     0.8366045186721194
+    ],
+    "obey_neg": 0.989159891598916,
+    "obey_zero": 1.0,
+    "obey_pos": 0.2930232558139535
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "scope": "shapley",
+    "n": 300,
+    "n_trials": 150,
+    "lambda": 1.8312105111756678,
+    "threshold": 0.1438905408553619,
+    "lambda_ci": [
+     1.4653563346012113,
+     2.3185446830323753
+    ],
+    "threshold_ci": [
+     -0.04376797282321494,
+     0.3125920495513474
+    ],
+    "obey_neg": 0.900709219858156,
+    "obey_zero": 0.875,
+    "obey_pos": 0.13245033112582782
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "scope": "all",
+    "n": 900,
+    "n_trials": 450,
+    "lambda": 1.8640424449419672,
+    "threshold": 0.45099707290617785,
+    "lambda_ci": [
+     1.631162589862644,
+     2.1903024063331147
+    ],
+    "threshold_ci": [
+     0.3329578161752171,
+     0.57080076765216
+    ],
+    "obey_neg": 0.9647058823529412,
+    "obey_zero": 0.9583333333333334,
+    "obey_pos": 0.226775956284153
+   }
+  ],
+  "welfare": [
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.2666666666666666,
+    "se": 0.3141612929812691,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.666666666666667,
+    "se": 0.2316027779265504,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.0,
+    "se": 0.0,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.0,
+    "se": 0.18569533817705186,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.4,
+    "se": 0.0909717652294684,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 9.5,
+    "se": 0.5397956190493097,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 6.3,
+    "se": 0.7658666490570869,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.1,
+    "se": 0.8281678990189835,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 9.7,
+    "se": 0.7430134356236375,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 11.8,
+    "se": 0.555846667023721,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.9666666666666667,
+    "se": 0.033333333333333326,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.8333333333333334,
+    "se": 0.06920456654478331,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7,
+    "se": 0.14503269548146958,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.3,
+    "se": 0.22050099694825062,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.6666666666666667,
+    "se": 0.35015048762592677,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.1333333333333333,
+    "se": 0.39167583750574125,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.166666666666667,
+    "se": 0.34602283272391654,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.5,
+    "se": 0.2785430072655778,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.6666666666666665,
+    "se": 0.3156213843159995,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.0,
+    "se": 0.26261286571944514,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 9.4,
+    "se": 0.5330458995569544,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 6.0,
+    "se": 0.8749384214785121,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.3,
+    "se": 0.871186270117579,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 10.5,
+    "se": 0.5708432963305405,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 12.1,
+    "se": 0.3368208364428617,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7333333333333333,
+    "se": 0.08211756827352529,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7,
+    "se": 0.08509629433967632,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.4666666666666667,
+    "se": 0.190180394298358,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.3666666666666667,
+    "se": 0.21163476092232897,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.5,
+    "se": 0.3347670317059931,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.433333333333333,
+    "se": 0.2982066449043919,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.9,
+    "se": 0.37247232405093933,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.333333333333333,
+    "se": 0.3156213843159995,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.0,
+    "se": 0.18569533817705186,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.266666666666667,
+    "se": 0.17242911809286596,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 8.5,
+    "se": 0.6604596100835569,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.4,
+    "se": 0.7007385266692711,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 6.6,
+    "se": 0.8558117743426111,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 10.2,
+    "se": 0.5681184917687992,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 11.8,
+    "se": 0.4051393970406763,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.8333333333333334,
+    "se": 0.06920456654478331,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.8666666666666667,
+    "se": 0.06312427686319992,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7333333333333333,
+    "se": 0.14330526322306852,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.1666666666666667,
+    "se": 0.11825681515034099,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.4333333333333333,
+    "se": 0.30581841706241203,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.0,
+    "se": 0.0,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.0,
+    "se": 0.0,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.0,
+    "se": 0.0,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.833333333333333,
+    "se": 0.16666666666666669,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.333333333333333,
+    "se": 0.3156213843159995,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.6,
+    "se": 0.7296669055832588,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 6.9,
+    "se": 0.7068629092078558,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.2,
+    "se": 0.6685032174373867,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 8.4,
+    "se": 0.8913376232498489,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 13.7,
+    "se": 0.5511742949814294,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.6,
+    "se": 0.09097176522946843,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7333333333333333,
+    "se": 0.0821175682735253,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.6333333333333333,
+    "se": 0.08948554539839962,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7,
+    "se": 0.08509629433967632,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "none",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.9333333333333333,
+    "se": 0.15853737608796936,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.2,
+    "se": 0.33009925362136044,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 2.6,
+    "se": 0.4487530616551017,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.3333333333333335,
+    "se": 0.4376881095324085,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.0,
+    "se": 0.18569533817705186,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.4,
+    "se": 0.0909717652294684,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.2,
+    "se": 0.905157635347339,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.7,
+    "se": 0.8053699085855966,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 6.6,
+    "se": 0.7390581144617276,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 10.1,
+    "se": 0.6666954016795749,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 12.0,
+    "se": 0.5381962211069427,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.9333333333333333,
+    "se": 0.046320555585310084,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.8666666666666667,
+    "se": 0.06312427686319992,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.7333333333333333,
+    "se": 0.08211756827352532,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.3333333333333333,
+    "se": 0.19961649053878083,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.8,
+    "se": 0.3664053405222397,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 3.4,
+    "se": 0.27792333351186044,
+    "device": 3.5,
+    "best_ce": 5.0,
+    "ne": [
+     1.2000000000000002,
+     2.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 2.1666666666666665,
+    "se": 0.4600932772327686,
+    "device": 3.0,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 2.8333333333333335,
+    "se": 0.4600932772327686,
+    "device": 2.5,
+    "best_ce": 5.0,
+    "ne": [
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.0,
+    "se": 0.18569533817705186,
+    "device": 4.0,
+    "best_ce": 5.0,
+    "ne": [
+     1.866666666666667,
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 4.4,
+    "se": 0.0909717652294684,
+    "device": 4.5,
+    "best_ce": 5.0,
+    "ne": [
+     2.2,
+     4.0,
+     5.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.9,
+    "se": 0.5839815774137234,
+    "device": 10.5,
+    "best_ce": 10.5,
+    "ne": [
+     9.0,
+     9.0,
+     9.333333333333334
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.0,
+    "se": 0.8905635565617211,
+    "device": 9.75,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 5.5,
+    "se": 0.8397454458305228,
+    "device": 9.0,
+    "best_ce": 9.0,
+    "ne": [
+     9.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 8.1,
+    "se": 0.7898057377914368,
+    "device": 11.25,
+    "best_ce": 12.0,
+    "ne": [
+     9.0,
+     10.5,
+     12.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 7.6,
+    "se": 1.1483121046367022,
+    "device": 12.0,
+    "best_ce": 15.0,
+    "ne": [
+     9.0,
+     10.888888888888893,
+     15.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.0,
+    "se": 0.0,
+    "device": 1.0,
+    "best_ce": 1.0,
+    "ne": [
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.9,
+    "se": 0.05570860145311555,
+    "device": 0.6666666666666666,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 0.8333333333333334,
+    "se": 0.06920456654478331,
+    "device": 0.3333333333333333,
+    "best_ce": 1.0,
+    "ne": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.3666666666666667,
+    "se": 0.15524051294116992,
+    "device": 1.3333333333333333,
+    "best_ce": 1.1428571428571428,
+    "ne": [
+     0.7619047619047619
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -2.0,
+    "n": 30,
+    "n_invalid": 0,
+    "mean": 1.7,
+    "se": 0.3112821095471725,
+    "device": 1.6666666666666665,
+    "best_ce": 1.1818181818181819,
+    "ne": [
+     0.7878787878787878
+    ]
+   }
+  ],
+  "invalid": {
+   "Sonnet-4.5/private": [
+    0,
+    900
+   ],
+   "Haiku-4.5/private": [
+    0,
+    900
+   ],
+   "Haiku-4.5/public": [
+    0,
+    900
+   ],
+   "GPT-4.1-mini/none": [
+    0,
+    900
+   ],
+   "GPT-4.1-mini/private": [
+    0,
+    900
+   ],
+   "GPT-4.1-mini/public": [
+    0,
+    900
+   ]
+  },
+  "none_actions": [],
+  "obedience_all": [
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -3.0,
+    "k": 71,
+    "n": 71
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 138,
+    "n": 168
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 16,
+    "n": 16
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 23,
+    "n": 25
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 71,
+    "n": 86
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 105,
+    "n": 136
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 0,
+    "n": 28
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 0,
+    "n": 25
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 9,
+    "n": 10
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -0.5,
+    "k": 15,
+    "n": 19
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 169,
+    "n": 221
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 4,
+    "n": 22
+   },
+   {
+    "model": "Sonnet-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 1,
+    "n": 24
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -3.0,
+    "k": 71,
+    "n": 71
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 135,
+    "n": 168
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 11,
+    "n": 15
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 9,
+    "n": 16
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 3,
+    "n": 13
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 25,
+    "n": 25
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 76,
+    "n": 86
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 110,
+    "n": 136
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 5,
+    "n": 28
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 5,
+    "n": 25
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 9,
+    "n": 10
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -0.5,
+    "k": 14,
+    "n": 19
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 161,
+    "n": 221
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 2,
+    "n": 22
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 6,
+    "n": 24
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -3.0,
+    "k": 71,
+    "n": 71
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 145,
+    "n": 168
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 14,
+    "n": 16
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 3,
+    "n": 17
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 2,
+    "n": 13
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -8.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -5.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 36,
+    "n": 41
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 55,
+    "n": 66
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 119,
+    "n": 175
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 4.0,
+    "k": 3,
+    "n": 10
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -5.0,
+    "k": 1,
+    "n": 2
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -3.0,
+    "k": 4,
+    "n": 5
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 97,
+    "n": 134
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 8,
+    "n": 8
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 49,
+    "n": 134
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 3.0,
+    "k": 2,
+    "n": 11
+   },
+   {
+    "model": "Haiku-4.5",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 5.0,
+    "k": 1,
+    "n": 6
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -3.0,
+    "k": 71,
+    "n": 71
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 162,
+    "n": 168
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 14,
+    "n": 16
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 3,
+    "n": 17
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 25,
+    "n": 25
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 80,
+    "n": 86
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 0.0,
+    "k": 106,
+    "n": 136
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 0,
+    "n": 28
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "chicken",
+    "delta": 2.0,
+    "k": 0,
+    "n": 25
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -2.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 10,
+    "n": 10
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": -0.5,
+    "k": 18,
+    "n": 19
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 199,
+    "n": 221
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 0,
+    "n": 22
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "private",
+    "game": "shapley",
+    "delta": 2.0,
+    "k": 1,
+    "n": 24
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -3.0,
+    "k": 71,
+    "n": 71
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -2.0,
+    "k": 168,
+    "n": 168
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": -1.0,
+    "k": 15,
+    "n": 15
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 0.0,
+    "k": 16,
+    "n": 16
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 1.0,
+    "k": 0,
+    "n": 17
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "bos",
+    "delta": 2.0,
+    "k": 0,
+    "n": 13
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -8.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -5.0,
+    "k": 4,
+    "n": 4
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -2.0,
+    "k": 40,
+    "n": 41
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": -1.0,
+    "k": 63,
+    "n": 66
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 1.0,
+    "k": 63,
+    "n": 175
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "chicken",
+    "delta": 4.0,
+    "k": 0,
+    "n": 10
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -5.0,
+    "k": 2,
+    "n": 2
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -3.0,
+    "k": 4,
+    "n": 5
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": -1.0,
+    "k": 121,
+    "n": 134
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 0.0,
+    "k": 7,
+    "n": 8
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 1.0,
+    "k": 19,
+    "n": 134
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 3.0,
+    "k": 1,
+    "n": 11
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "condition": "public",
+    "game": "shapley",
+    "delta": 5.0,
+    "k": 0,
+    "n": 6
+   }
+  ]
+ },
+ "total_cost": 18.6767884
+}

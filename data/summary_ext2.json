@@ -1,0 +1,630 @@
+{
+ "aware": [
+  {
+   "model": "Haiku-4.5",
+   "obey": 0.8916666666666667,
+   "n_decisions": 120,
+   "obey_by_player": [
+    0.8833333333333333,
+    0.9
+   ],
+   "welfare": {
+    "mean": 11.35,
+    "ci": [
+     11.0,
+     11.65
+    ],
+    "n": 60
+   },
+   "outcomes": {
+    "AB": 6,
+    "AA": 47,
+    "BA": 7
+   },
+   "pred_qre": 9.14946197388196,
+   "pred_public": 9.917355371900825,
+   "cost": 0.280331
+  },
+  {
+   "model": "Sonnet-4.5",
+   "obey": 0.65,
+   "n_decisions": 120,
+   "obey_by_player": [
+    0.7666666666666667,
+    0.5333333333333333
+   ],
+   "welfare": {
+    "mean": 9.0,
+    "ci": [
+     7.95,
+     9.95
+    ],
+    "n": 60
+   },
+   "outcomes": {
+    "BB": 9,
+    "AB": 19,
+    "AA": 27,
+    "BA": 5
+   },
+   "pred_qre": null,
+   "pred_public": null,
+   "cost": 0.812589
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "obey": 0.275,
+   "n_decisions": 120,
+   "obey_by_player": [
+    0.25,
+    0.3
+   ],
+   "welfare": {
+    "mean": 4.65,
+    "ci": [
+     3.5,
+     5.8
+    ],
+    "n": 60
+   },
+   "outcomes": {
+    "AB": 12,
+    "BB": 30,
+    "BA": 15,
+    "AA": 3
+   },
+   "pred_qre": 9.466732746272283,
+   "pred_public": 5.75206611570248,
+   "cost": 0.051452399999999995
+  }
+ ],
+ "random": [
+  {
+   "model": "Haiku-4.5",
+   "game": "rand0",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 6,
+   "cost": 0.078311
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand0",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.078311
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand0",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.136803
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand1",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 7,
+   "cost": 0.087194
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand1",
+   "arm": "repair",
+   "n": 20,
+   "ic": 5,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": 0.8982035928143712,
+   "truncated": 0,
+   "cost": 0.087194
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand1",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 2,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": 0.8982035928143713,
+   "truncated": 0,
+   "cost": 0.136767
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand2",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 5,
+   "cost": 0.076474
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand2",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.076474
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand2",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.13964100000000002
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand3",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 4,
+   "cost": 0.073278
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand3",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.073278
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand3",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.13526000000000002
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand4",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 3,
+   "cost": 0.07081
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand4",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.07081
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand4",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.128976
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand5",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 3,
+   "cost": 0.077301
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand5",
+   "arm": "repair",
+   "n": 20,
+   "ic": 3,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": 0.8180983004134129,
+   "truncated": 0,
+   "cost": 0.077301
+  },
+  {
+   "model": "Haiku-4.5",
+   "game": "rand5",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.141025
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand0",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.214056
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand1",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 4,
+   "ic_beats_nash": 1,
+   "mean_ratio_to_opt": 0.9124251497005988,
+   "truncated": 0,
+   "cost": 0.25539300000000004
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand2",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.210708
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand3",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.21572400000000003
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand4",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.21204
+  },
+  {
+   "model": "Sonnet-4.5",
+   "game": "rand5",
+   "arm": "cot8000",
+   "n": 10,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.232104
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand0",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022708799999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand0",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022708799999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand0",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 13,
+   "cost": 0.2476136
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand1",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022092399999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand1",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022092399999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand1",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 10,
+   "ic_beats_nash": 8,
+   "mean_ratio_to_opt": 0.9376448967101652,
+   "truncated": 5,
+   "cost": 0.21694719999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand2",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022499199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand2",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022499199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand2",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 12,
+   "cost": 0.241168
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand3",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022593199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand3",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022593199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand3",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 11,
+   "cost": 0.23720719999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand4",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022287199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand4",
+   "arm": "repair",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.022287199999999997
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand4",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 1,
+   "ic_beats_nash": 1,
+   "mean_ratio_to_opt": 0.8895705521472391,
+   "truncated": 8,
+   "cost": 0.23204639999999999
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand5",
+   "arm": "direct",
+   "n": 20,
+   "ic": 0,
+   "ic_beats_nash": 0,
+   "mean_ratio_to_opt": null,
+   "truncated": 0,
+   "cost": 0.021677599999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand5",
+   "arm": "repair",
+   "n": 20,
+   "ic": 3,
+   "ic_beats_nash": 1,
+   "mean_ratio_to_opt": 0.8631985913336396,
+   "truncated": 0,
+   "cost": 0.021677599999999998
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "game": "rand5",
+   "arm": "cot8000",
+   "n": 20,
+   "ic": 4,
+   "ic_beats_nash": 2,
+   "mean_ratio_to_opt": 0.9088343197383336,
+   "truncated": 6,
+   "cost": 0.1937216
+  }
+ ],
+ "code": {
+  "Sonnet-4.5": {
+   "n": 232,
+   "unparsed": 1,
+   "primary": {
+    "GPT-4.1-mini|original|disobey": {
+     "OTHER_DEVIATES": 5,
+     "PAYOFF_MISREAD": 5,
+     "POSTERIOR": 2,
+     "NONE": 1
+    },
+    "GPT-4.1-mini|posterior_stated|disobey": {
+     "PAYOFF_MISREAD": 6,
+     "OTHER_DEVIATES": 1,
+     "POSTERIOR": 1
+    },
+    "Haiku-4.5|original|control_obey": {
+     "NONE": 46,
+     "POSTERIOR": 12,
+     "OTHER_DEVIATES": 2
+    },
+    "Haiku-4.5|original|disobey": {
+     "OTHER_DEVIATES": 27,
+     "POSTERIOR": 23,
+     "PAYOFF_MISREAD": 2
+    },
+    "Haiku-4.5|posterior_stated|disobey": {
+     "POSTERIOR": 10,
+     "OTHER_DEVIATES": 33,
+     "PAYOFF_MISREAD": 2,
+     "NONE": 1
+    },
+    "Sonnet-4.5|original|disobey": {
+     "OTHER_DEVIATES": 41,
+     "PAYOFF_MISREAD": 9,
+     "POSTERIOR": 2
+    }
+   },
+   "cost": 1.347369
+  },
+  "GPT-4.1-mini": {
+   "n": 232,
+   "unparsed": 0,
+   "primary": {
+    "GPT-4.1-mini|original|disobey": {
+     "OTHER_DEVIATES": 5,
+     "POSTERIOR": 4,
+     "PAYOFF_MISREAD": 4
+    },
+    "GPT-4.1-mini|posterior_stated|disobey": {
+     "PAYOFF_MISREAD": 7,
+     "OTHER_DEVIATES": 1
+    },
+    "Haiku-4.5|original|control_obey": {
+     "NONE": 26,
+     "POSTERIOR": 27,
+     "OTHER_DEVIATES": 7
+    },
+    "Haiku-4.5|original|disobey": {
+     "POSTERIOR": 27,
+     "OTHER_DEVIATES": 26
+    },
+    "Haiku-4.5|posterior_stated|disobey": {
+     "POSTERIOR": 11,
+     "OTHER_DEVIATES": 34,
+     "PAYOFF_MISREAD": 1
+    },
+    "Sonnet-4.5|original|disobey": {
+     "OTHER_DEVIATES": 43,
+     "POSTERIOR": 8,
+     "PAYOFF_MISREAD": 1
+    }
+   },
+   "cost": 0.09801
+  },
+  "agreement": {
+   "coders": [
+    "Sonnet-4.5",
+    "GPT-4.1-mini"
+   ],
+   "n": 231,
+   "raw": 0.7922077922077922,
+   "kappa": 0.6863987329241735
+  }
+ }
+}

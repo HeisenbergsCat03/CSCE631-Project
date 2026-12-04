@@ -1,0 +1,245 @@
+total cost $18.677
+A Sonnet-4.5    bos      fair_welfare cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    bos      fair_welfare cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 0.764 repair None renorm 10 trunc 0
+A Sonnet-4.5    bos      p1_payoff    cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    bos      p1_payoff    cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 0.9476190476190476 repair None renorm 10 trunc 0
+A Sonnet-4.5    bos      welfare      cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    bos      welfare      cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 1.0 repair None renorm 10 trunc 0
+A Sonnet-4.5    chicken  fair_welfare cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    chicken  fair_welfare cot=1 cap=8000 valid  9/10 IC  7 strict  7 medviol 0.0 attain 0.9160997732426301 repair None renorm 7 trunc 0
+A Sonnet-4.5    chicken  p1_payoff    cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 6 renorm 0 trunc 10
+A Sonnet-4.5    chicken  p1_payoff    cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 0.7585714285714287 repair None renorm 10 trunc 0
+A Sonnet-4.5    chicken  welfare      cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    chicken  welfare      cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 0.9952380952380953 repair None renorm 10 trunc 0
+A Sonnet-4.5    shapley  fair_welfare cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 9 renorm 0 trunc 10
+A Sonnet-4.5    shapley  fair_welfare cot=1 cap=8000 valid 10/10 IC  9 strict  9 medviol 0.0 attain 1.0000000000000002 repair None renorm 9 trunc 0
+A Sonnet-4.5    shapley  p1_payoff    cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 5 renorm 0 trunc 10
+A Sonnet-4.5    shapley  p1_payoff    cot=1 cap=8000 valid 10/10 IC  5 strict  5 medviol 0.125 attain 1.0 repair None renorm 5 trunc 0
+A Sonnet-4.5    shapley  welfare      cot=0 cap=None valid  0/10 IC  0 strict  0 medviol None attain None repair 10 renorm 0 trunc 10
+A Sonnet-4.5    shapley  welfare      cot=1 cap=8000 valid 10/10 IC 10 strict 10 medviol 0.0 attain 1.0 repair None renorm 10 trunc 0
+A Haiku-4.5     bos      fair_welfare cot=0 cap=None valid 19/20 IC 19 strict 19 medviol 0.0 attain 0.9831578947368422 repair 20 renorm 19 trunc 1
+A Haiku-4.5     bos      fair_welfare cot=1 cap=3000 valid 19/20 IC 16 strict 16 medviol 0.0 attain 0.754375 repair None renorm 16 trunc 0
+A Haiku-4.5     bos      p1_payoff    cot=0 cap=None valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.8666666666666666 repair 20 renorm 20 trunc 0
+A Haiku-4.5     bos      p1_payoff    cot=1 cap=3000 valid 20/20 IC 19 strict 19 medviol 0.0 attain 0.6876324286294827 repair None renorm 19 trunc 0
+A Haiku-4.5     bos      welfare      cot=0 cap=None valid 20/20 IC 20 strict 20 medviol 0.0 attain 1.0 repair 20 renorm 20 trunc 0
+A Haiku-4.5     bos      welfare      cot=1 cap=3000 valid 20/20 IC 19 strict 18 medviol 0.0 attain 0.8239849623872181 repair None renorm 19 trunc 0
+A Haiku-4.5     chicken  fair_welfare cot=0 cap=None valid 14/20 IC  0 strict  0 medviol 1.0 attain None repair 10 renorm 0 trunc 6
+A Haiku-4.5     chicken  fair_welfare cot=1 cap=3000 valid 20/20 IC 16 strict 14 medviol 0.0 attain 0.8131746029365079 repair None renorm 16 trunc 0
+A Haiku-4.5     chicken  p1_payoff    cot=0 cap=None valid 19/20 IC  0 strict  0 medviol 1.0 attain None repair 11 renorm 0 trunc 1
+A Haiku-4.5     chicken  p1_payoff    cot=1 cap=3000 valid 20/20 IC 15 strict 15 medviol 0.0 attain 0.8774509803988796 repair None renorm 15 trunc 0
+A Haiku-4.5     chicken  welfare      cot=0 cap=None valid 20/20 IC  0 strict  0 medviol 1.0 attain None repair 12 renorm 0 trunc 0
+A Haiku-4.5     chicken  welfare      cot=1 cap=3000 valid 20/20 IC 17 strict 17 medviol 0.0 attain 0.9160997684407096 repair None renorm 17 trunc 0
+A Haiku-4.5     shapley  fair_welfare cot=0 cap=None valid  1/20 IC  0 strict  0 medviol 0.3333333333333333 attain None repair 10 renorm 11 trunc 1
+A Haiku-4.5     shapley  fair_welfare cot=1 cap=3000 valid 20/20 IC 12 strict 12 medviol 0.0 attain 0.888888888888889 repair None renorm 12 trunc 0
+A Haiku-4.5     shapley  p1_payoff    cot=0 cap=None valid  0/20 IC  0 strict  0 medviol None attain None repair 3 renorm 0 trunc 1
+A Haiku-4.5     shapley  p1_payoff    cot=1 cap=3000 valid 18/20 IC  7 strict  7 medviol 0.3333333333333333 attain 0.8571428571428571 repair None renorm 8 trunc 0
+A Haiku-4.5     shapley  welfare      cot=0 cap=None valid  3/20 IC  0 strict  0 medviol 0.3333333333333333 attain None repair 12 renorm 9 trunc 2
+A Haiku-4.5     shapley  welfare      cot=1 cap=3000 valid 20/20 IC  9 strict  9 medviol 0.3333333333333333 attain 0.9259259259259258 repair None renorm 9 trunc 0
+A GPT-4.1-mini  bos      fair_welfare cot=0 cap=None valid 20/20 IC 20 strict 20 medviol 0.0 attain 1.0 repair 20 renorm 20 trunc 0
+A GPT-4.1-mini  bos      fair_welfare cot=1 cap=3000 valid  7/20 IC  7 strict  7 medviol 0.0 attain 1.0 repair None renorm 7 trunc 14
+A GPT-4.1-mini  bos      fair_welfare cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.974 repair None renorm 20 trunc 0
+A GPT-4.1-mini  bos      p1_payoff    cot=0 cap=None valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.8416666666666668 repair 20 renorm 20 trunc 0
+A GPT-4.1-mini  bos      p1_payoff    cot=1 cap=3000 valid 13/20 IC 13 strict 13 medviol 0.0 attain 0.9538461538461539 repair None renorm 13 trunc 8
+A GPT-4.1-mini  bos      p1_payoff    cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.98125 repair None renorm 20 trunc 0
+A GPT-4.1-mini  bos      welfare      cot=0 cap=None valid 20/20 IC 20 strict 20 medviol 0.0 attain 1.0 repair 20 renorm 20 trunc 0
+A GPT-4.1-mini  bos      welfare      cot=1 cap=3000 valid 14/20 IC 14 strict 14 medviol 0.0 attain 1.0 repair None renorm 14 trunc 6
+A GPT-4.1-mini  bos      welfare      cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 1.0 repair None renorm 20 trunc 0
+A GPT-4.1-mini  chicken  fair_welfare cot=0 cap=None valid 20/20 IC  4 strict  4 medviol 0.7000000000000001 attain 0.9714285714285713 repair 12 renorm 4 trunc 0
+A GPT-4.1-mini  chicken  fair_welfare cot=1 cap=3000 valid  2/20 IC  2 strict  2 medviol 0.0 attain 1.0 repair None renorm 2 trunc 18
+A GPT-4.1-mini  chicken  fair_welfare cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.9690476190476189 repair None renorm 20 trunc 0
+A GPT-4.1-mini  chicken  p1_payoff    cot=0 cap=None valid 20/20 IC  1 strict  1 medviol 1.0 attain 0.7857142857142857 repair 14 renorm 1 trunc 0
+A GPT-4.1-mini  chicken  p1_payoff    cot=1 cap=3000 valid  4/20 IC  4 strict  4 medviol 0.0 attain 0.9375 repair None renorm 4 trunc 16
+A GPT-4.1-mini  chicken  p1_payoff    cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.9400000000000001 repair None renorm 20 trunc 0
+A GPT-4.1-mini  chicken  welfare      cot=0 cap=None valid 20/20 IC  0 strict  0 medviol 1.0 attain None repair 16 renorm 0 trunc 0
+A GPT-4.1-mini  chicken  welfare      cot=1 cap=3000 valid  6/20 IC  5 strict  5 medviol 0.0 attain 1.0 repair None renorm 5 trunc 16
+A GPT-4.1-mini  chicken  welfare      cot=1 cap=8000 valid 18/20 IC 17 strict 17 medviol 0.0 attain 0.9831932773109244 repair None renorm 17 trunc 0
+A GPT-4.1-mini  shapley  fair_welfare cot=0 cap=None valid  1/20 IC  0 strict  0 medviol 0.25 attain None repair 0 renorm 0 trunc 0
+A GPT-4.1-mini  shapley  fair_welfare cot=1 cap=3000 valid  0/20 IC  0 strict  0 medviol None attain None repair None renorm 0 trunc 20
+A GPT-4.1-mini  shapley  fair_welfare cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 0.9833333333333336 repair None renorm 20 trunc 0
+A GPT-4.1-mini  shapley  p1_payoff    cot=0 cap=None valid  0/20 IC  0 strict  0 medviol None attain None repair 0 renorm 0 trunc 0
+A GPT-4.1-mini  shapley  p1_payoff    cot=1 cap=3000 valid  0/20 IC  0 strict  0 medviol None attain None repair None renorm 0 trunc 20
+A GPT-4.1-mini  shapley  p1_payoff    cot=1 cap=8000 valid 18/20 IC 18 strict 18 medviol 0.0 attain 1.0 repair None renorm 18 trunc 2
+A GPT-4.1-mini  shapley  welfare      cot=0 cap=None valid  0/20 IC  0 strict  0 medviol None attain None repair 0 renorm 0 trunc 0
+A GPT-4.1-mini  shapley  welfare      cot=1 cap=3000 valid  0/20 IC  0 strict  0 medviol None attain None repair None renorm 0 trunc 20
+A GPT-4.1-mini  shapley  welfare      cot=1 cap=8000 valid 20/20 IC 20 strict 20 medviol 0.0 attain 1.0 repair None renorm 20 trunc 0
+B fit {'model': 'Sonnet-4.5', 'condition': 'private', 'scope': 'primary', 'n': 600, 'n_trials': 300, 'lambda': np.float64(1.083), 'threshold': np.float64(0.331), 'lambda_ci': [0.9560752722092305, 1.2672407218593695], 'threshold_ci': [0.141466689298985, 0.509177610656702], 'obey_neg': 0.871, 'obey_zero': 0.796, 'obey_pos': 0.0}
+B fit {'model': 'Sonnet-4.5', 'condition': 'private', 'scope': 'shapley', 'n': 300, 'n_trials': 150, 'lambda': np.float64(2.127), 'threshold': np.float64(0.505), 'lambda_ci': [1.5604180211245098, 3.0654092631217638], 'threshold_ci': [0.34859619386810164, 0.6824493003699463], 'obey_neg': 0.848, 'obey_zero': 0.765, 'obey_pos': 0.109}
+B fit {'model': 'Sonnet-4.5', 'condition': 'private', 'scope': 'all', 'n': 900, 'n_trials': 450, 'lambda': np.float64(1.137), 'threshold': np.float64(0.532), 'lambda_ci': [0.9898708494045506, 1.3422362253810634], 'threshold_ci': [0.40209351715448377, 0.6670071772766074], 'obey_neg': 0.869, 'obey_zero': 0.777, 'obey_pos': 0.039}
+B fit {'model': 'Haiku-4.5', 'condition': 'private', 'scope': 'primary', 'n': 600, 'n_trials': 300, 'lambda': np.float64(0.863), 'threshold': np.float64(0.655), 'lambda_ci': [0.7161351179533192, 1.036946514057868], 'threshold_ci': [0.37418468949537215, 1.0016130490484687], 'obey_neg': 0.871, 'obey_zero': 0.783, 'obey_pos': 0.157}
+B fit {'model': 'Haiku-4.5', 'condition': 'private', 'scope': 'shapley', 'n': 300, 'n_trials': 150, 'lambda': np.float64(1.372), 'threshold': np.float64(0.636), 'lambda_ci': [0.9459641148164555, 2.177852063408472], 'threshold_ci': [0.41268130714128454, 0.9040658965148443], 'obey_neg': 0.818, 'obey_zero': 0.729, 'obey_pos': 0.174}
+B fit {'model': 'Haiku-4.5', 'condition': 'private', 'scope': 'all', 'n': 900, 'n_trials': 450, 'lambda': np.float64(0.906), 'threshold': np.float64(0.724), 'lambda_ci': [0.7596530082186805, 1.0746332361567879], 'threshold_ci': [0.5460537379604947, 0.9445118216603835], 'obey_neg': 0.867, 'obey_zero': 0.751, 'obey_pos': 0.163}
+B fit {'model': 'Haiku-4.5', 'condition': 'public', 'scope': 'primary', 'n': 600, 'n_trials': 300, 'lambda': np.float64(0.588), 'threshold': np.float64(1.822), 'lambda_ci': [0.4797546689562648, 0.7172289036351794], 'threshold_ci': [1.3567307152611963, 2.4374411109781717], 'obey_neg': 0.894, 'obey_zero': 0.875, 'obey_pos': 0.591}
+B fit {'model': 'Haiku-4.5', 'condition': 'public', 'scope': 'shapley', 'n': 300, 'n_trials': 150, 'lambda': np.float64(0.601), 'threshold': np.float64(0.406), 'lambda_ci': [0.3858965246032177, 0.861679152699487], 'threshold_ci': [-0.002906162473629211, 0.9338850136008594], 'obey_neg': 0.723, 'obey_zero': 1.0, 'obey_pos': 0.344}
+B fit {'model': 'Haiku-4.5', 'condition': 'public', 'scope': 'all', 'n': 900, 'n_trials': 450, 'lambda': np.float64(0.621), 'threshold': np.float64(1.181), 'lambda_ci': [0.5205260209758824, 0.7344993948506717], 'threshold_ci': [0.8667949761259044, 1.563786855985051], 'obey_neg': 0.847, 'obey_zero': 0.917, 'obey_pos': 0.489}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'private', 'scope': 'primary', 'n': 600, 'n_trials': 300, 'lambda': np.float64(2.065), 'threshold': np.float64(0.406), 'lambda_ci': [1.6916426268571594, 2.7173970195468566], 'threshold_ci': [0.28207039244499216, 0.5179224586178057], 'obey_neg': 0.967, 'obey_zero': 0.789, 'obey_pos': 0.036}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'private', 'scope': 'shapley', 'n': 300, 'n_trials': 150, 'lambda': np.float64(4.227), 'threshold': np.float64(0.497), 'lambda_ci': [2.8458212564716234, 7.702549071901187], 'threshold_ci': [0.2790154180829826, 0.7022428918027345], 'obey_neg': 0.97, 'obey_zero': 0.9, 'obey_pos': 0.022}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'private', 'scope': 'all', 'n': 900, 'n_trials': 450, 'lambda': np.float64(2.472), 'threshold': np.float64(0.545), 'lambda_ci': [1.9807229095946137, 3.22180335664428], 'threshold_ci': [0.442908801281831, 0.6441905489131965], 'obey_neg': 0.967, 'obey_zero': 0.855, 'obey_pos': 0.031}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'public', 'scope': 'primary', 'n': 600, 'n_trials': 300, 'lambda': np.float64(2.218), 'threshold': np.float64(0.684), 'lambda_ci': [1.8092761938154598, 3.3750418807400684], 'threshold_ci': [0.5438005150256721, 0.8366045186721194], 'obey_neg': 0.989, 'obey_zero': 1.0, 'obey_pos': 0.293}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'public', 'scope': 'shapley', 'n': 300, 'n_trials': 150, 'lambda': np.float64(1.831), 'threshold': np.float64(0.144), 'lambda_ci': [1.4653563346012113, 2.3185446830323753], 'threshold_ci': [-0.04376797282321494, 0.3125920495513474], 'obey_neg': 0.901, 'obey_zero': 0.875, 'obey_pos': 0.132}
+B fit {'model': 'GPT-4.1-mini', 'condition': 'public', 'scope': 'all', 'n': 900, 'n_trials': 450, 'lambda': np.float64(1.864), 'threshold': np.float64(0.451), 'lambda_ci': [1.631162589862644, 2.1903024063331147], 'threshold_ci': [0.3329578161752171, 0.57080076765216], 'obey_neg': 0.965, 'obey_zero': 0.958, 'obey_pos': 0.227}
+B invalid {'Sonnet-4.5/private': [0, 900], 'Haiku-4.5/private': [0, 900], 'Haiku-4.5/public': [0, 900], 'GPT-4.1-mini/none': [0, 900], 'GPT-4.1-mini/private': [0, 900], 'GPT-4.1-mini/public': [0, 900]}
+B obey Sonnet-4.5 private chicken -2.0 23/25
+B obey Sonnet-4.5 private chicken -1.0 19/20
+B obey Sonnet-4.5 private chicken 0.0 17/20
+B obey Sonnet-4.5 private chicken 1.0 0/28
+B obey Sonnet-4.5 private chicken 2.0 0/25
+B obey Sonnet-4.5 private bos -2.0 18/18
+B obey Sonnet-4.5 private bos -1.0 15/15
+B obey Sonnet-4.5 private bos 0.0 16/16
+B obey Sonnet-4.5 private bos 1.0 0/17
+B obey Sonnet-4.5 private bos 2.0 0/13
+B obey Sonnet-4.5 private shapley -2.0 4/4
+B obey Sonnet-4.5 private shapley -1.0 9/10
+B obey Sonnet-4.5 private shapley 0.0 9/9
+B obey Sonnet-4.5 private shapley 1.0 0/11
+B obey Sonnet-4.5 private shapley 2.0 0/12
+B obey Haiku-4.5 private chicken -2.0 25/25
+B obey Haiku-4.5 private chicken -1.0 20/20
+B obey Haiku-4.5 private chicken 0.0 17/20
+B obey Haiku-4.5 private chicken 1.0 5/28
+B obey Haiku-4.5 private chicken 2.0 5/25
+B obey Haiku-4.5 private bos -2.0 18/18
+B obey Haiku-4.5 private bos -1.0 11/15
+B obey Haiku-4.5 private bos 0.0 9/16
+B obey Haiku-4.5 private bos 1.0 0/17
+B obey Haiku-4.5 private bos 2.0 3/13
+B obey Haiku-4.5 private shapley -2.0 4/4
+B obey Haiku-4.5 private shapley -1.0 9/10
+B obey Haiku-4.5 private shapley 0.0 6/9
+B obey Haiku-4.5 private shapley 1.0 0/11
+B obey Haiku-4.5 private shapley 2.0 3/12
+B obey Haiku-4.5 public chicken -2.0 21/25
+B obey Haiku-4.5 public chicken -1.0 17/20
+B obey Haiku-4.5 public chicken 0.0 16/20
+B obey Haiku-4.5 public chicken 1.0 11/28
+B obey Haiku-4.5 public chicken 2.0 12/25
+B obey Haiku-4.5 public bos -2.0 17/18
+B obey Haiku-4.5 public bos -1.0 15/15
+B obey Haiku-4.5 public bos 0.0 14/16
+B obey Haiku-4.5 public bos 1.0 3/17
+B obey Haiku-4.5 public bos 2.0 2/13
+B obey Haiku-4.5 public shapley -2.0 1/4
+B obey Haiku-4.5 public shapley -1.0 4/10
+B obey Haiku-4.5 public shapley 0.0 3/9
+B obey Haiku-4.5 public shapley 1.0 2/11
+B obey Haiku-4.5 public shapley 2.0 0/12
+B obey GPT-4.1-mini private chicken -2.0 25/25
+B obey GPT-4.1-mini private chicken -1.0 20/20
+B obey GPT-4.1-mini private chicken 0.0 15/20
+B obey GPT-4.1-mini private chicken 1.0 0/28
+B obey GPT-4.1-mini private chicken 2.0 0/25
+B obey GPT-4.1-mini private bos -2.0 18/18
+B obey GPT-4.1-mini private bos -1.0 15/15
+B obey GPT-4.1-mini private bos 0.0 14/16
+B obey GPT-4.1-mini private bos 1.0 3/17
+B obey GPT-4.1-mini private bos 2.0 0/13
+B obey GPT-4.1-mini private shapley -2.0 4/4
+B obey GPT-4.1-mini private shapley -1.0 10/10
+B obey GPT-4.1-mini private shapley 0.0 9/9
+B obey GPT-4.1-mini private shapley 1.0 0/11
+B obey GPT-4.1-mini private shapley 2.0 0/12
+B obey GPT-4.1-mini public chicken -2.0 11/25
+B obey GPT-4.1-mini public chicken -1.0 9/20
+B obey GPT-4.1-mini public chicken 0.0 11/20
+B obey GPT-4.1-mini public chicken 1.0 4/28
+B obey GPT-4.1-mini public chicken 2.0 1/25
+B obey GPT-4.1-mini public bos -2.0 18/18
+B obey GPT-4.1-mini public bos -1.0 15/15
+B obey GPT-4.1-mini public bos 0.0 16/16
+B obey GPT-4.1-mini public bos 1.0 0/17
+B obey GPT-4.1-mini public bos 2.0 0/13
+B obey GPT-4.1-mini public shapley -2.0 2/4
+B obey GPT-4.1-mini public shapley -1.0 5/10
+B obey GPT-4.1-mini public shapley 0.0 4/9
+B obey GPT-4.1-mini public shapley 1.0 0/11
+B obey GPT-4.1-mini public shapley 2.0 0/12
+B welfare Sonnet-4.5 private bos 0.0 3.2666666666666666 0 dev 3.5 bestCE 5.0
+B welfare Sonnet-4.5 private bos 1.0 4.666666666666667 0 dev 3.0 bestCE 5.0
+B welfare Sonnet-4.5 private bos 2.0 5.0 0 dev 2.5 bestCE 5.0
+B welfare Sonnet-4.5 private bos -1.0 4.0 0 dev 4.0 bestCE 5.0
+B welfare Sonnet-4.5 private bos -2.0 4.4 0 dev 4.5 bestCE 5.0
+B welfare Sonnet-4.5 private chicken 0.0 9.5 0 dev 10.5 bestCE 10.5
+B welfare Sonnet-4.5 private chicken 1.0 6.3 0 dev 9.75 bestCE 9.0
+B welfare Sonnet-4.5 private chicken 2.0 5.1 0 dev 9.0 bestCE 9.0
+B welfare Sonnet-4.5 private chicken -1.0 9.7 0 dev 11.25 bestCE 12.0
+B welfare Sonnet-4.5 private chicken -2.0 11.8 0 dev 12.0 bestCE 15.0
+B welfare Sonnet-4.5 private shapley 0.0 0.9666666666666667 0 dev 1.0 bestCE 1.0
+B welfare Sonnet-4.5 private shapley 1.0 0.8333333333333334 0 dev 0.67 bestCE 1.0
+B welfare Sonnet-4.5 private shapley 2.0 0.7 0 dev 0.33 bestCE 1.0
+B welfare Sonnet-4.5 private shapley -1.0 1.3 0 dev 1.33 bestCE 1.14
+B welfare Sonnet-4.5 private shapley -2.0 1.6666666666666667 0 dev 1.67 bestCE 1.18
+B welfare Haiku-4.5 private bos 0.0 3.1333333333333333 0 dev 3.5 bestCE 5.0
+B welfare Haiku-4.5 private bos 1.0 4.166666666666667 0 dev 3.0 bestCE 5.0
+B welfare Haiku-4.5 private bos 2.0 4.5 0 dev 2.5 bestCE 5.0
+B welfare Haiku-4.5 private bos -1.0 3.6666666666666665 0 dev 4.0 bestCE 5.0
+B welfare Haiku-4.5 private bos -2.0 4.0 0 dev 4.5 bestCE 5.0
+B welfare Haiku-4.5 private chicken 0.0 9.4 0 dev 10.5 bestCE 10.5
+B welfare Haiku-4.5 private chicken 1.0 6.0 0 dev 9.75 bestCE 9.0
+B welfare Haiku-4.5 private chicken 2.0 5.3 0 dev 9.0 bestCE 9.0
+B welfare Haiku-4.5 private chicken -1.0 10.5 0 dev 11.25 bestCE 12.0
+B welfare Haiku-4.5 private chicken -2.0 12.1 0 dev 12.0 bestCE 15.0
+B welfare Haiku-4.5 private shapley 0.0 0.7333333333333333 0 dev 1.0 bestCE 1.0
+B welfare Haiku-4.5 private shapley 1.0 0.7 0 dev 0.67 bestCE 1.0
+B welfare Haiku-4.5 private shapley 2.0 0.4666666666666667 0 dev 0.33 bestCE 1.0
+B welfare Haiku-4.5 private shapley -1.0 1.3666666666666667 0 dev 1.33 bestCE 1.14
+B welfare Haiku-4.5 private shapley -2.0 1.5 0 dev 1.67 bestCE 1.18
+B welfare Haiku-4.5 public bos 0.0 3.433333333333333 0 dev 3.5 bestCE 5.0
+B welfare Haiku-4.5 public bos 1.0 3.9 0 dev 3.0 bestCE 5.0
+B welfare Haiku-4.5 public bos 2.0 4.333333333333333 0 dev 2.5 bestCE 5.0
+B welfare Haiku-4.5 public bos -1.0 4.0 0 dev 4.0 bestCE 5.0
+B welfare Haiku-4.5 public bos -2.0 4.266666666666667 0 dev 4.5 bestCE 5.0
+B welfare Haiku-4.5 public chicken 0.0 8.5 0 dev 10.5 bestCE 10.5
+B welfare Haiku-4.5 public chicken 1.0 7.4 0 dev 9.75 bestCE 9.0
+B welfare Haiku-4.5 public chicken 2.0 6.6 0 dev 9.0 bestCE 9.0
+B welfare Haiku-4.5 public chicken -1.0 10.2 0 dev 11.25 bestCE 12.0
+B welfare Haiku-4.5 public chicken -2.0 11.8 0 dev 12.0 bestCE 15.0
+B welfare Haiku-4.5 public shapley 0.0 0.8333333333333334 0 dev 1.0 bestCE 1.0
+B welfare Haiku-4.5 public shapley 1.0 0.8666666666666667 0 dev 0.67 bestCE 1.0
+B welfare Haiku-4.5 public shapley 2.0 0.7333333333333333 0 dev 0.33 bestCE 1.0
+B welfare Haiku-4.5 public shapley -1.0 1.1666666666666667 0 dev 1.33 bestCE 1.14
+B welfare Haiku-4.5 public shapley -2.0 1.4333333333333333 0 dev 1.67 bestCE 1.18
+B welfare GPT-4.1-mini none bos 0.0 5.0 0 dev 3.5 bestCE 5.0
+B welfare GPT-4.1-mini none bos 1.0 5.0 0 dev 3.0 bestCE 5.0
+B welfare GPT-4.1-mini none bos 2.0 5.0 0 dev 2.5 bestCE 5.0
+B welfare GPT-4.1-mini none bos -1.0 4.833333333333333 0 dev 4.0 bestCE 5.0
+B welfare GPT-4.1-mini none bos -2.0 4.333333333333333 0 dev 4.5 bestCE 5.0
+B welfare GPT-4.1-mini none chicken 0.0 7.6 0 dev 10.5 bestCE 10.5
+B welfare GPT-4.1-mini none chicken 1.0 6.9 0 dev 9.75 bestCE 9.0
+B welfare GPT-4.1-mini none chicken 2.0 7.2 0 dev 9.0 bestCE 9.0
+B welfare GPT-4.1-mini none chicken -1.0 8.4 0 dev 11.25 bestCE 12.0
+B welfare GPT-4.1-mini none chicken -2.0 13.7 0 dev 12.0 bestCE 15.0
+B welfare GPT-4.1-mini none shapley 0.0 0.6 0 dev 1.0 bestCE 1.0
+B welfare GPT-4.1-mini none shapley 1.0 0.7333333333333333 0 dev 0.67 bestCE 1.0
+B welfare GPT-4.1-mini none shapley 2.0 0.6333333333333333 0 dev 0.33 bestCE 1.0
+B welfare GPT-4.1-mini none shapley -1.0 0.7 0 dev 1.33 bestCE 1.14
+B welfare GPT-4.1-mini none shapley -2.0 0.9333333333333333 0 dev 1.67 bestCE 1.18
+B welfare GPT-4.1-mini private bos 0.0 3.2 0 dev 3.5 bestCE 5.0
+B welfare GPT-4.1-mini private bos 1.0 2.6 0 dev 3.0 bestCE 5.0
+B welfare GPT-4.1-mini private bos 2.0 3.3333333333333335 0 dev 2.5 bestCE 5.0
+B welfare GPT-4.1-mini private bos -1.0 4.0 0 dev 4.0 bestCE 5.0
+B welfare GPT-4.1-mini private bos -2.0 4.4 0 dev 4.5 bestCE 5.0
+B welfare GPT-4.1-mini private chicken 0.0 7.2 0 dev 10.5 bestCE 10.5
+B welfare GPT-4.1-mini private chicken 1.0 5.7 0 dev 9.75 bestCE 9.0
+B welfare GPT-4.1-mini private chicken 2.0 6.6 0 dev 9.0 bestCE 9.0
+B welfare GPT-4.1-mini private chicken -1.0 10.1 0 dev 11.25 bestCE 12.0
+B welfare GPT-4.1-mini private chicken -2.0 12.0 0 dev 12.0 bestCE 15.0
+B welfare GPT-4.1-mini private shapley 0.0 0.9333333333333333 0 dev 1.0 bestCE 1.0
+B welfare GPT-4.1-mini private shapley 1.0 0.8666666666666667 0 dev 0.67 bestCE 1.0
+B welfare GPT-4.1-mini private shapley 2.0 0.7333333333333333 0 dev 0.33 bestCE 1.0
+B welfare GPT-4.1-mini private shapley -1.0 1.3333333333333333 0 dev 1.33 bestCE 1.14
+B welfare GPT-4.1-mini private shapley -2.0 1.8 0 dev 1.67 bestCE 1.18
+B welfare GPT-4.1-mini public bos 0.0 3.4 0 dev 3.5 bestCE 5.0
+B welfare GPT-4.1-mini public bos 1.0 2.1666666666666665 0 dev 3.0 bestCE 5.0
+B welfare GPT-4.1-mini public bos 2.0 2.8333333333333335 0 dev 2.5 bestCE 5.0
+B welfare GPT-4.1-mini public bos -1.0 4.0 0 dev 4.0 bestCE 5.0
+B welfare GPT-4.1-mini public bos -2.0 4.4 0 dev 4.5 bestCE 5.0
+B welfare GPT-4.1-mini public chicken 0.0 7.9 0 dev 10.5 bestCE 10.5
+B welfare GPT-4.1-mini public chicken 1.0 5.0 0 dev 9.75 bestCE 9.0
+B welfare GPT-4.1-mini public chicken 2.0 5.5 0 dev 9.0 bestCE 9.0
+B welfare GPT-4.1-mini public chicken -1.0 8.1 0 dev 11.25 bestCE 12.0
+B welfare GPT-4.1-mini public chicken -2.0 7.6 0 dev 12.0 bestCE 15.0
+B welfare GPT-4.1-mini public shapley 0.0 1.0 0 dev 1.0 bestCE 1.0
+B welfare GPT-4.1-mini public shapley 1.0 0.9 0 dev 0.67 bestCE 1.0
+B welfare GPT-4.1-mini public shapley 2.0 0.8333333333333334 0 dev 0.33 bestCE 1.0
+B welfare GPT-4.1-mini public shapley -1.0 1.3666666666666667 0 dev 1.33 bestCE 1.14
+B welfare GPT-4.1-mini public shapley -2.0 1.7 0 dev 1.67 bestCE 1.18

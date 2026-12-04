@@ -1,0 +1,220 @@
+{
+ "seed": 2511,
+ "assure_sentence": "Assume that <other> will follow its recommendation.",
+ "assure_games": [
+  "chicken",
+  "bos"
+ ],
+ "tool": {
+  "max_calls": 5,
+  "turn_tokens": 4000,
+  "tool": {
+   "type": "function",
+   "function": {
+    "name": "solve_lp",
+    "description": "Solve a linear program exactly with scipy.optimize.linprog (HiGHS): minimise c.x subject to A_ub x <= b_ub and A_eq x = b_eq, with every x_i >= 0. Returns the status, the optimal x and the optimal objective value.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "c": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "objective coefficients (minimised)"
+      },
+      "A_ub": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "b_ub": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "A_eq": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "b_eq": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "c"
+     ]
+    }
+   }
+  },
+  "finish": "You have a tool, solve_lp, that solves linear programs exactly. Use it to find the distribution. When you are done, give the JSON object as the last thing in your final reply."
+ },
+ "belief": {
+  "Haiku-4.5": {
+   "lambda": 1.350417271728754,
+   "tau": 0.6491377236366198,
+   "q": 0.70751028797616,
+   "nll": 246.86659474644864,
+   "ci": {
+    "lambda": [
+     1.1141294487457132,
+     1.6400668885363558
+    ],
+    "tau": [
+     0.42535024002880584,
+     0.9265958234606524
+    ],
+    "q": [
+     0.6297247184485711,
+     0.7805565035845828
+    ]
+   },
+   "n": 600,
+   "plain": {
+    "lambda": 0.8630321053362211,
+    "tau": 0.6549399652354881,
+    "nll": 272.0355657051524
+   },
+   "lr_stat": 50.337941917407534,
+   "predictions": {
+    "e7_assure": {
+     "obey_neg_pred": 0.9572877589063848,
+     "obey_neg_pred_ci": [
+      0.9383908487606126,
+      0.9732161070793895
+     ],
+     "obey_neg_original": 0.8712328767123287,
+     "obey_pos_pred": 0.271643411068479,
+     "obey_pos_original": 0.1566265060240964
+    },
+    "e4_aa": {
+     "obey": 0.6706527880336878,
+     "welfare": 9.373099212022229,
+     "obey_ci": [
+      0.5653668622858038,
+      0.770087932412993
+     ],
+     "welfare_ci": [
+      8.25870519023359,
+      10.303353866385125
+     ]
+    }
+   }
+  },
+  "GPT-4.1-mini": {
+   "lambda": 2.3589791147229056,
+   "tau": 0.3745600873092786,
+   "q": 0.8912415345457906,
+   "nll": 146.80527331457904,
+   "ci": {
+    "lambda": [
+     2.028097150796614,
+     2.95957236235666
+    ],
+    "tau": [
+     0.2661141428877368,
+     0.48233904553339985
+    ],
+    "q": [
+     0.8397024431169885,
+     0.9444315976922281
+    ]
+   },
+   "n": 600,
+   "plain": {
+    "lambda": 2.0663965199363363,
+    "tau": 0.40538540588402916,
+    "nll": 152.11422562910917
+   },
+   "lr_stat": 10.617904629060263,
+   "predictions": {
+    "e7_assure": {
+     "obey_neg_pred": 0.987583960915067,
+     "obey_neg_pred_ci": [
+      0.9786013589116657,
+      0.994564531585775
+     ],
+     "obey_neg_original": 0.9671232876712329,
+     "obey_pos_pred": 0.11059675153773302,
+     "obey_pos_original": 0.03614457831325301
+    },
+    "e4_aa": {
+     "obey": 0.3305446227730179,
+     "welfare": 5.294244724049381,
+     "obey_ci": [
+      0.20913891941725565,
+      0.4530625709879067
+     ],
+     "welfare_ci": [
+      3.502054693452283,
+      6.923508332137552
+     ]
+    }
+   }
+  },
+  "Sonnet-4.5": {
+   "lambda": 1.5357524653418677,
+   "tau": 0.35501221939405114,
+   "q": 0.7798417672113584,
+   "nll": 237.68340173156616,
+   "ci": {
+    "lambda": [
+     1.314119478807258,
+     1.8060754469335285
+    ],
+    "tau": [
+     0.23261003207811035,
+     0.5206746117129605
+    ],
+    "q": [
+     0.7049203363388722,
+     0.8449395629423158
+    ]
+   },
+   "n": 600,
+   "plain": {
+    "lambda": 1.0827523479823404,
+    "tau": 0.3310209882048182,
+    "nll": 255.83230799642186
+   },
+   "lr_stat": 36.29781252971139,
+   "predictions": {
+    "e7_assure": {
+     "obey_neg_pred": 0.9543403167363357,
+     "obey_neg_pred_ci": [
+      0.9352675361983636,
+      0.9714816240260686
+     ],
+     "obey_neg_original": 0.8712328767123287,
+     "obey_pos_pred": 0.18071773456779877,
+     "obey_pos_original": 0.0
+    },
+    "e4_aa": {
+     "obey": 0.5059457377521381,
+     "welfare": 7.571136742241154,
+     "obey_ci": [
+      0.41005019565504736,
+      0.6225730386905511
+     ],
+     "welfare_ci": [
+      6.372056497786653,
+      8.880700298012846
+     ]
+    }
+   }
+  }
+ }
+}
